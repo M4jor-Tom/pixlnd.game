@@ -12,6 +12,7 @@ imports:
 - combat
 - world-catalog
 - design-combat
+- design-expedition
 - design-progression
 - design-world
 - design-items-settlement
@@ -66,6 +67,7 @@ classes:
     - ../domain/5_Constraints.md#required-inputs
     - ../domain/6_Generators.md
     slots:
+    - generator-design-field-consumables
     - generator-design-field-initial-encounters
     - generator-design-field-time
     - generator-design-field-doc

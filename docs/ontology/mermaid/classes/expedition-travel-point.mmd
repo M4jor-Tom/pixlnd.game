@@ -1,0 +1,9 @@
+ classDiagram
+    class `Expedition-travel-point`
+    click `Expedition-travel-point` href "../Expedition-travel-point"
+      `Expedition-travel-point` : id
+      `Expedition-travel-point` : kind
+        `Expedition-travel-point` --> "1" `ExpeditionTravelKind` : kind
+        click `ExpeditionTravelKind` href "../ExpeditionTravelKind"
+      `Expedition-travel-point` : land
+      `Expedition-travel-point` : position

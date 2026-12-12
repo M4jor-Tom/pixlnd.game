@@ -3,6 +3,7 @@
 
   # unstable: 4.7.2 (D2 verified 2026-08-18); the stable channel still ships 4.7.1
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.csharp-nixpkgs.url = "github:NixOS/nixpkgs/4e56bf3b11af537affd20d3dc0562e236df75b39";
   inputs.nixgl = {
     # nix-community/nixGL#221: current nixpkgs, open-module detection and Vulkan ICD names.
     url = "github:KeeTraxx/nixGL/51471fb4760efda2defba73bc1c264b7ba5364c2";
@@ -11,45 +12,26 @@
 
   inputs.linkml-gdscript.url = "github:M4jor-Tom/linkml-gdscript";
 
-  outputs = { self, nixpkgs, nixgl, linkml-gdscript }:
+  outputs = { self, nixpkgs, csharp-nixpkgs, nixgl, linkml-gdscript }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ]
         (system: f system nixpkgs.legacyPackages.${system});
     in {
-      apps = forAll (system: pkgs:
+      apps = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (system:
         let
-          src = pkgs.lib.fileset.toSource {
-            root = ./.;
-            fileset = pkgs.lib.fileset.unions [ ./project.godot ./game ./ontology ];
-          };
-          project = pkgs.runCommand "pixlnd-project" {} ''
-            export HOME="$TMPDIR/home"
-            mkdir -p "$HOME" "$out"
-            cp -R ${src}/. "$out/"
-            chmod -R u+w "$out"
-            cd "$out"
-            set -o pipefail
-            timeout 300 ${pkgs.godot_4}/bin/godot --headless --import 2>&1 | tee "$TMPDIR/import.log"
-            if grep -Eq '^(SCRIPT ERROR:|ERROR:)' "$TMPDIR/import.log"; then exit 1; fi
-            test -s .godot/global_script_class_cache.cfg
-            rm -rf .godot/editor
-          '';
+          pkgs = csharp-nixpkgs.legacyPackages.${system};
+          engine = pkgs.godot-mono.unwrapped;
           launcher = pkgs.writeShellScript "pixlnd" ''
-            exec ${pkgs.godot_4}/bin/godot --path "${project}" "$@"
+            export PATH="${pkgs.lib.makeBinPath [ pkgs.dotnet-sdk_8 engine pkgs.python3 pkgs.systemd pkgs.coreutils ]}:$PATH"
+            export PIXLND_ROOT="''${PIXLND_ROOT:-$PWD}"
+            exec ${pkgs.bash}/bin/bash "$PIXLND_ROOT/scripts/play_csharp.sh" "$@"
           '';
         in {
-          default = {
-            type = "app";
-            program = toString launcher;
-          };
-        } // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
-          # --impure lets nixGL match userspace libraries to the host's NVIDIA kernel driver.
+          default = { type = "app"; program = toString launcher; };
+        } // pkgs.lib.optionalAttrs (system == "x86_64-linux") {
           nvidia = let
             drivers = (import nixgl {
-              pkgs = import nixpkgs {
-                inherit system;
-                config.allowUnfree = true;
-              };
+              pkgs = import csharp-nixpkgs { inherit system; config.allowUnfree = true; };
               enable32bits = false;
             }).auto.nixVulkanNvidia;
           in {
@@ -69,7 +51,22 @@
             ];
           };
         in {
-        default = pkgs.mkShell {
+        default = let
+          cpkgs = csharp-nixpkgs.legacyPackages.${system};
+          python = (cpkgs.python312.withPackages (_: [])).override {
+            makeWrapperArgs = cpkgs.lib.optionals cpkgs.stdenv.hostPlatform.isLinux [
+              "--prefix" "LD_LIBRARY_PATH" ":" "${cpkgs.stdenv.cc.cc.lib}/lib"
+            ];
+          };
+        in cpkgs.mkShell {
+          UV_PYTHON = "${python}/bin/python3.12";
+          PIXLND_SCHEMA_LIBRARY_PATH = "${cpkgs.stdenv.cc.cc.lib}/lib";
+          UV_PYTHON_DOWNLOADS = "never";
+          shellHook = ''export NUGET_PACKAGES="$PWD/tools/csharp/.nuget/packages"'';
+          packages = with cpkgs; [ dotnet-sdk_8 godot-mono.unwrapped uv python3
+            pre-commit ruff shfmt jq bash systemd coreutils xvfb-run git ];
+        };
+        legacy = pkgs.mkShell {
           # Development-only analyzer; not an input to either shipped launcher.
           GDMETRICS_G4 = pkgs.fetchFromGitHub {
             owner = "JaponBaligi";

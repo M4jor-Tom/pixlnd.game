@@ -4,8 +4,8 @@
       `Race-creation` : alpha_world_flow
       `Race-creation` : choices
       `Race-creation` : genders
-        `Race-creation` --> "1..*" `Gender` : genders
-        click `Gender` href "../Gender"
+        `Race-creation` --> "1..*" gender : genders
+        click gender href "../gender"
       `Race-creation` : skin_color
       `Race-creation` : spawn
         `Race-creation` --> "1" `Source-version-text` : spawn

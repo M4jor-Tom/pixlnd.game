@@ -54,7 +54,20 @@ Version tags `A` (alpha 0.1.x), `S` (Steam 1.0), `Ω` (Omega, announced), `X` (c
 `?` on a source value marks uncertainty; [§7](domain/7_Open_points_for_validation.md#7-open-points-for-validation) separates active hybrid questions from
 reference-only gaps. In type notation it means optional/nullable, not a missing design decision.
 
-## Regenerate Godot domain classes
+## C# restart
+
+The selected engine target is [Godot .NET with generated C#](../docs/decisions/engine-choice.md).
+The [restart plan](../docs/csharp-restart-plan.md) requires whole-root generation and
+admission, including design/source/save classes, before gameplay. The whole-schema
+[generator and C# assembly](../tools/csharp/README.md) exist:
+`bash scripts/generate_csharp.sh` regenerates and strictly compiles the full closure;
+`--check` detects all generated drift without rewriting it. Run under the plan's bounded
+resource policy. [Typed source admission](../docs/csharp-domain-admission.md), all-41-source roundtrips
+and pure wire/graph checks are implemented. The final drift exit receipt and independent M0 review are accepted. The
+[managed simulation](../csharp/README.md) consumes these admitted outputs; native gameplay,
+disk storage, co-op and platform acceptance remain later gates. Preserve the legacy outputs below.
+
+## Regenerate legacy Godot domain classes
 
 From the repo root, run `nix develop -c regenerate-domain` (or `regenerate-domain` inside the dev shell).
 This renders `schema/pixlnd.yaml` into `game/generated/domain/` in place. Review `git diff -- game/generated/domain/`

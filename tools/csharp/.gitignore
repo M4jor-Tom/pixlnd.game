@@ -1,0 +1,3 @@
+.venv/
+.nuget/
+.gate.lock

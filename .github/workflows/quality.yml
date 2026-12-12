@@ -1,6 +1,10 @@
 name: Quality
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -8,23 +12,24 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # 31.11.3
-      - name: Run the full quality gate
-        run: QUALITY_GATE_LOG_ROOT="$RUNNER_TEMP/quality-logs" bash scripts/quality_gate.sh
-      - name: Flake launcher tests
-        if: ${{ !cancelled() }}
-        run: bash tests/test_flake.sh
-      - name: Boss mutation evidence guard
-        if: ${{ !cancelled() }}
-        run: python3 -B tests/test_boss_special_mutation_evidence.py
-      - name: Boss mutation tests
-        if: ${{ !cancelled() }}
-        run: python3 -B tests/test_boss_special_mutations.py --evidence "$RUNNER_TEMP/boss-mutations"
-      - name: Retained Python progress on failure
-        if: failure()
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b
+      - name: Start the ephemeral runner's user service manager
         run: |
-          if [[ -d "$RUNNER_TEMP/quality-logs" ]]; then
-            find "$RUNNER_TEMP/quality-logs" -name ontology-tests.log -type f -print -exec tail -n 100 {} \;
-          fi
+          sudo systemctl start "user@$(id -u).service"
+          echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus" >> "$GITHUB_ENV"
+      - name: Serial Godot .NET quality gate (including windowed clients)
+        run: |
+          nix develop --no-update-lock-file -c bash -c '
+            xvfb-run -a bash scripts/check_csharp.sh --output "$RUNNER_TEMP/csharp-quality"
+          '
+      - name: Keep actual check exits, logs and native captures
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: csharp-quality-${{ github.sha }}
+          path: ${{ runner.temp }}/csharp-quality
+          if-no-files-found: error

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "csharp-nixpkgs": {
+      "locked": {
+        "lastModified": 1792976621,
+        "narHash": "sha256-fl2a9YKL9MD0lX2BEqkKoatAtH6XaIjjKbYC0EjILsI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4e56bf3b11af537affd20d3dc0562e236df75b39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4e56bf3b11af537affd20d3dc0562e236df75b39",
+        "type": "github"
+      }
+    },
     "linkml-gdscript": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -86,6 +102,7 @@
     },
     "root": {
       "inputs": {
+        "csharp-nixpkgs": "csharp-nixpkgs",
         "linkml-gdscript": "linkml-gdscript",
         "nixgl": "nixgl",
         "nixpkgs": "nixpkgs_2"

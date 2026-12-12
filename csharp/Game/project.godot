@@ -1,0 +1,26 @@
+config_version=5
+
+[application]
+config/name="Pixlnd Expedition"
+run/main_scene="res://Main.tscn"
+; Owned launchers consume SERVER READY from a pipe, including release builds.
+run/flush_stdout_on_print=true
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="pixlnd-csharp"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="Pixlnd.Game"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.39, 0.62, 0.79, 1)
+
+[physics]
+3d/physics_engine="GodotPhysics3D"

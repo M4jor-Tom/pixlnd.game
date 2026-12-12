@@ -1,0 +1,18 @@
+ classDiagram
+    class `Expedition-personal-world`
+    click `Expedition-personal-world` href "../Expedition-personal-world"
+      `Expedition-personal-world` : character
+      `Expedition-personal-world` : claims
+        `Expedition-personal-world` --> "1..*" `Personal-permanent-source-claim` : claims
+        click `Personal-permanent-source-claim` href "../Personal-permanent-source-claim"
+      `Expedition-personal-world` : discovered_flight_points
+      `Expedition-personal-world` : discovered_lands
+      `Expedition-personal-world` : discovered_portals
+      `Expedition-personal-world` : discovered_shrines
+      `Expedition-personal-world` : location
+        `Expedition-personal-world` --> "1" `Character-world-position` : location
+        click `Character-world-position` href "../Character-world-position"
+      `Expedition-personal-world` : lore
+        `Expedition-personal-world` --> "1..*" `Expedition-lore` : lore
+        click `Expedition-lore` href "../Expedition-lore"
+      `Expedition-personal-world` : world

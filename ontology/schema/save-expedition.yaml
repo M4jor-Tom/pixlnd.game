@@ -1,0 +1,29 @@
+id: https://w3id.org/pixlnd/save-expedition
+name: pixlnd-save-expedition
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+- save-world
+- save-expedition-geography
+- save-expedition-portable
+- save-expedition-personal
+classes:
+  expedition-checkpoint:
+    class_uri: pixlnd:expedition-checkpoint
+    description: Restart-only atomic multihero envelope; never a legacy save-data migration.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      version: {"alias": "version", "slot_uri": "pixlnd:expedition-checkpoint/version", "description": "version of expedition-checkpoint.", "range": "integer", "required": true, "minimum_value": 1, "maximum_value": 1}
+      checkpoint-id: {"alias": "checkpoint-id", "slot_uri": "pixlnd:expedition-checkpoint/checkpoint-id", "description": "checkpoint-id of expedition-checkpoint.", "range": "string", "required": true, "pattern": "^.+$"}
+      world: {"alias": "world", "slot_uri": "pixlnd:expedition-checkpoint/world", "description": "world of expedition-checkpoint.", "range": "world-state", "required": true, "inlined": true}
+      residents: {"alias": "residents", "slot_uri": "pixlnd:expedition-checkpoint/residents", "description": "residents of expedition-checkpoint.", "range": "portable-character-save", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true, "minimum_cardinality": 1}
+      exploration: {"alias": "exploration", "slot_uri": "pixlnd:expedition-checkpoint/exploration", "description": "exploration of expedition-checkpoint.", "range": "zone-coordinate", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true, "list_elements_unique": true}
+      personal-worlds: {"alias": "personal-worlds", "slot_uri": "pixlnd:expedition-checkpoint/personal-worlds", "description": "personal-worlds of expedition-checkpoint.", "range": "expedition-personal-world", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      permanent-sources: {"alias": "permanent-sources", "slot_uri": "pixlnd:expedition-checkpoint/permanent-sources", "description": "permanent-sources of expedition-checkpoint.", "range": "expedition-permanent-source", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      improvements: {"alias": "improvements", "slot_uri": "pixlnd:expedition-checkpoint/improvements", "description": "improvements of expedition-checkpoint.", "range": "expedition-world-improvement", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      realms: {alias: realms, slot_uri: 'pixlnd:expedition-checkpoint/realms', range: expedition-realm, multivalued: true, inlined: true, inlined_as_list: true, required: true, description: Saved world-local realm identity registry.}
+      travel-points: {alias: travel-points, slot_uri: 'pixlnd:expedition-checkpoint/travel-points', range: expedition-travel-point, multivalued: true, inlined: true, inlined_as_list: true, required: true, description: Saved world-local personal travel destination registry.}

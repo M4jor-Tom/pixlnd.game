@@ -26,6 +26,15 @@ TARGET = ROOT / "game" / "generated" / "instances"
 # ponytail: hand table; a schema annotation (e.g. `instances-catalog`) could replace it.
 CATALOGS = {
     "ability": ("abilities", ["entries"]),
+    "block-type": ("block-types", ["alpha", "entries"]),
+    "building": ("buildings", ["buildings", "entries"]),
+    "item-type": ("item-types", ["entries"]),
+    "equipment-slot": ("equipment-slots", ["slots"]),
+    "recipe": ("recipes", ["refining", "entries"]),
+    "deposit": ("deposits", ["entries"]),
+    "consumable": ("consumables", ["entries"]),
+    "key-item": ("key-items", ["entries"]),
+    "stat": ("stats", ["stats"]),
     "character-class": ("classes", ["entries"]),
     "creature": ("creatures", ["entries"]),
     "creature-family": ("creature-families", ["entries"]),
@@ -42,10 +51,21 @@ CATALOGS = {
     "status-effect": ("status-effects", ["entries"]),
     "weapon-type": ("weapon-types", ["entries"]),
 }
+CATALOG_ID_PATHS = {"block-type": ["value", "id"], "equipment-slot": ["id"]}
+CATALOG_ADDITIONS = {
+    "block-type": [("block-types", ["steam", "entries"], ["value"])],
+    "recipe": [("consumables", ["entries"], ["key"])],
+}
+
+
+def catalog_definitions():
+    """Shared C#/Python reference inventory; source keys and body identifiers stay distinct."""
+    return {owner: [(source, path, CATALOG_ID_PATHS.get(owner, ["key"]))]
+            + CATALOG_ADDITIONS.get(owner, []) for owner, (source, path) in CATALOGS.items()}
+
+
 # Literal non-id owners accepted by the former GDScript validator (model_equipment.gd: owner "any").
 SENTINELS = {("weapon-source-row", "class"): {"any"}}
-# Recorded in docs/HANDOFF.md ("Deposit yield outside its declared reference range"); remove once decided.
-KNOWN_FINDINGS = {"deposits.entries[3].value.yields: unknown ingredient 'sandstone'"}
 
 
 def whole_schema() -> dict:
@@ -93,12 +113,21 @@ def _bound_files() -> dict[str, str]:
 
 
 def catalog_ids(bound_by_name: dict) -> dict[str, set]:
-    ids = {}
-    for cls, (name, path) in CATALOGS.items():
-        node = bound_by_name.get(name, {})
+    def at(node, path):
         for part in path:
-            node = node.get(part, []) if isinstance(node, dict) else []
-        ids[cls] = {entry["key"] for entry in node}
+            node = node.get(part) if isinstance(node, dict) else None
+        return node
+
+    ids = {}
+    for cls, definitions in catalog_definitions().items():
+        ids[cls] = {value for name, path, id_path in definitions
+                    for row in (at(bound_by_name.get(name), path) or [])
+                    if isinstance(value := at(row, id_path), str)}
+    view = contracts.source_view()
+    for cls in view.all_classes():
+        for slot in view.class_induced_slots(cls):
+            if (slot.identifier or slot.key) and slot.range in view.all_enums():
+                ids.setdefault(cls, set(view.get_enum(slot.range).permissible_values))
     return ids
 
 
@@ -139,7 +168,7 @@ def reference_errors(bound_by_name: dict) -> list[str]:
 
     for name, bound in bound_by_name.items():
         walk(f"{name}-source", bound, name)
-    return [e for e in errors if e not in KNOWN_FINDINGS]
+    return errors
 
 
 def main(check: bool) -> None:

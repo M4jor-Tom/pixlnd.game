@@ -1,0 +1,33 @@
+ classDiagram
+    class `Portable-character-save`
+    click `Portable-character-save` href "../Portable-character-save"
+      `Portable-character-save` : active_pet
+      `Portable-character-save` : appearance
+        `Portable-character-save` --> "1" `Appearance` : appearance
+        click `Appearance` href "../Appearance"
+      `Portable-character-save` : artifact_origin_realms
+        `Portable-character-save` --> "1..*" `Portable-origin-realm` : artifact_origin_realms
+        click `Portable-origin-realm` href "../Portable-origin-realm"
+      `Portable-character-save` : artifacts
+        `Portable-character-save` --> "1..*" `Artifact` : artifacts
+        click `Artifact` href "../Artifact"
+      `Portable-character-save` : gender
+        `Portable-character-save` --> "1" gender : gender
+        click gender href "../gender"
+      `Portable-character-save` : key_items
+        `Portable-character-save` --> "1..*" `Key-item` : key_items
+        click `Key-item` href "../Key-item"
+      `Portable-character-save` : known_recipes
+        `Portable-character-save` --> "1..*" `Recipe` : known_recipes
+        click `Recipe` href "../Recipe"
+      `Portable-character-save` : name
+      `Portable-character-save` : pets
+        `Portable-character-save` --> "1..*" `Portable-pet-save` : pets
+        click `Portable-pet-save` href "../Portable-pet-save"
+      `Portable-character-save` : platinum
+      `Portable-character-save` : race
+        `Portable-character-save` --> "1" `Race` : race
+        click `Race` href "../Race"
+      `Portable-character-save` : state
+        `Portable-character-save` --> "1" `Character-state` : state
+        click `Character-state` href "../Character-state"

@@ -1,5 +1,260 @@
 # Handoff — current pending work
 
+## C# corrected desktop candidates — extracted playtest not run
+
+Updated self-contained candidates now contain the verified owned-host pipe-drain fix
+and the supervised vendor harness correction (ordinary keyboard release ACK, newer
+stationary authority pose, unchanged 3D radius and original 35-second approach budget;
+normal re-approach if stopped outside). No production input/movement/radius change.
+Linux SHA256 `8a93c96abdd29c52aa691deeb422c2f434c544db86e80bd6a3ba6697e0a622d6`;
+Windows SHA256 `c759749d76adb1209d97ac5addf459d132e12a552d6c3ad7ec9536c2b49111c5`.
+Both `build/csharp/pixlnd-*.zip` archives/sidecars verify, include all 41 unchanged
+catalogs and current corrected source hashes, and carry a README disclosing material
+interactive failures. Original candidates/sidecars remain independent copies under
+`build/csharp/preserved/<original SHA256>/`; prior receipts are unchanged.
+
+**BLOCKED:** no live/cold native playtest or new HUD was run on these exact binaries.
+After exports, MemAvailable fell from8.7 to5.9GiB, swap used4.1GiB, load21.9/8 CPUs,
+CPU68%/IO62% pressure. These are preflight observations, not causal proof. Supervisor
+explicitly stopped expensive work before native launch. Windows native is unavailable
+on this Linux runner. The stricter approach branch compiles but has no native pass;
+retained measured source overshoot is not proof of the historical packaged cause.
+
+Next action: independent review, then separate extracted live/cold services on a
+rested runner with per-client isolated Xvfb displays, retained profiles/world only,
+actual vendor sale and cold progress/identity verification. Exact commands, artifacts,
+failed compile/export receipt and resource evidence: `corrections/package-qual.md` in
+output `466001c6-3787-462a-893d-ca76121ac600`; local receipts
+`build/csharp/receipts/package-qual-*`. Neither archive is a friend-ready release.
+
+## C# reconnect correction — fresh lifecycle blockers
+
+`build/csharp/receipts/reconnect-lifecycle-red/` failed before reconnect: Alice's
+party wait disconnected after Bob admission; server reports Snapshot consumer timeout.
+Alice received snapshots through 10:36:52.035Z; Bob admitted at 10:36:58.805Z.
+Both clients exit1/reaped, server exit0/reaped. Cause remains unclassified; this
+is not proof of the older party UNKNOWN or cold Bob reconnect cause. The separately
+instrumented active full co-op passed both phases without a transport repair;
+`reconnect-coop-observed/` does not resolve those retained failures.
+
+Focused `reconnect-ui-green/` now completes Host/Join/save/Bob Resume/Escape/second
+leave and host shutdown (both clients and child exit0/reaped). Strict service exit1
+remains: unsupported V-Sync and native `NO GRAB` at `RemoteUi.ClosePanel` during
+viewport initialization. The historical post-Resume missing-menu cause remains
+unknown; this focused attempt observed focused=true/nativeFocus=true and panel=menu.
+
+Active `reconnect-ui-active/` fails earlier at vendor interaction: at approach and
+release distance is 0.300028, but at E press it is 3.199920, outside radius3, after
+8 render frames/4.647s. The rejected climb is consistent with this attempt's
+out-of-range pose, not proof of failed in-range service selection. Bob's completion
+barrier then fails. Both clients exit1/reaped, owned child exit0/reaped; shutdown
+also emits body/area/space RID leaks. No input, tolerance or vendor fix was applied.
+Next action: independently classify the remaining transport wait and native focus/
+shutdown diagnostics; coordinate the measured approach drift with vendor correction.
+Exact red/fix/pass distinctions and the async-drain fix receipts belong to
+`corrections/reconnect.md` in output `466001c6-3787-462a-893d-ca76121ac600`.
+
+## C# context diagnostic — interaction still unreachable in fresh probes
+
+The first instrumented extracted Linux/Xvfb diagnostic (`context-solo-red`) never
+received welcome/first snapshot before the unchanged startup wait expired. Child
+stdout contains SERVER READY about 24.8 seconds after launch; this does not prove
+when the client consumed readiness. Harness terminated the parent (exit -9/reaped);
+service cleanup drained the owned child, but no normal child exit receipt exists.
+Native shutdown static-string/RID/pool diagnostics were retained, not suppressed.
+Host load about 20–22 is an observation only, not a diagnosed cause.
+
+One supervisor-approved same-ZIP fresh-profile control (`context-solo-measured`,
+Xvfb-only `LP_NUM_THREADS=2`) received welcome at 10:26:50.710Z and first snapshot at
+10:26:51.164Z on 2026-12-12, initialized the rendered viewport, acquired focus and
+opened inventory. It then disconnected while waiting for unequip; server logged
+`Snapshot consumer timeout`. Alice exited1/reaped; child exited0/reaped with saved
+resident state. The original warning about unsupported V-Sync remains. Cause of
+the snapshot timeout is unclassified and is not identified with historical waits.
+No E press/sale was reached; native probing stopped as directed. Evidence:
+`build/csharp/receipts/context-solo-{red,measured}/` (both service exit1).
+Next action: independently classify these pre-interaction failures before another
+native vendor diagnostic; original vendor cause remains unknown. Safe own-pose and
+approach/release/press measurements are now in `InteractiveClientChecks.cs`, without
+changing input behavior, predicates or deadlines. Original candidate ZIPs/sidecars
+are restored and retained under `build/csharp/preserved/<original SHA256>/`; the
+separate diagnostic ZIP has hash `983b00edf42e3526ac3f581e76fc384add8ba3fc7e8434b607d7e4d18c88dd12`.
+
+## C# extracted Linux Solo — contextual vendor interaction blocked
+
+The extracted release now starts its exact executable as a dedicated child and
+initializes the real viewport after enabling stdout flushing for the readiness
+pipe. That required release-only unblocker is verified; the earlier missing-local-
+solution export and unflushed readiness failures remain historical receipts.
+The real-display run then fails native window focus; a separately selected Xvfb
+run obtains focus and passes actual inventory/unequip/reopen and vendor approach,
+but E chooses rejected climb instead of opening the vendor. Cause (approach pose,
+context selection, environment or harness) remains unknown. No gameplay/input or
+tolerance change is selected. Parent exits1/reaped; child exits0/reaped with saved
+resident state. Retained V-Sync warning also prevents a strict clean-run claim.
+Evidence: `build/csharp/receipts/linux-solo-xvfb/`; earlier real-display focus failure:
+`build/csharp/receipts/linux-solo-flush/`. Next action: independently classify the
+vendor interaction before accepting the packaged interactive expedition. Useful
+candidate archives may still be retained; this does not resolve other gate/UI bugs.
+
+## C# restart — independent managed/native review and complete expedition continuation
+
+M0 whole-domain source/model verification is independently accepted. The corrected
+read-only drift command retained actual waiter exit 0, 745 types, zero compiler warnings/errors,
+735.6 MiB peak and zero swap; that accepted baseline manifest SHA256 was
+`3f7b995f1648829609692f939f7172a43ab7dce23576eae884e2eb92405b8ef1`.
+The earlier missing-exit attempt remains historical evidence, not a retroactive pass.
+The authorized restart healing-channel config extension now generates 746 types; managed-stage manifest SHA256 was `7645eb9f266a16373a452c0f6617fcb3eca8f7a28f776bdf1575e37b78dc5c23`.
+The gate cutover regenerated only its tooling/compilation-policy provenance; current manifest
+SHA256 is `f15c000e1bd5dee25943ff13ec6a94bf44d3eea9d5c7eac4d407fae936416b0b`
+with a passing read-only 746-type drift receipt in the gate report below.
+Its generation/admission/drift receipts belong to the managed stage review, not the old baseline.
+M0 acceptance does not establish native gameplay, disk persistence, live co-op or distributions.
+
+Managed simulation is now implemented under `csharp/Domain/Simulation/`; its pure checks
+exercise generated geography/populations, creation, intentions/combat/abilities, shared
+transactions, checkpoint graphs and site lifecycle. The isolated [Godot .NET integration](../csharp/Game/README.md)
+now has actual native/windowed world, creation, controls, combat, pickup and earned-point checks.
+Independent managed/native review and the complete earned six-site route remain pending.
+Normal native play now uses a snapshot-only ENet client and dedicated Solo/Host/Join
+launcher; only explicitly selected native fixture checks retain the unsaved preview.
+See [managed caller interface and limits](../csharp/README.md). The Godot-independent atomic
+checkpoint/portable-transfer store now has focused Linux cold-process/fault/original-byte
+checks. Independent store/server/frontend review remains pending; interactive save-status
+and private reconnect UI now have focused Linux checks, not Windows/native acceptance. Unsupported
+undelivered item payloads fail closed; retained pending rescue-class metadata is supported.
+Store report and exact receipts:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/eaa415cc-46fe-47c0-b1df-425026ab5722/friends/store.md`.
+Dedicated ENet/server-native peer-region/store integration now exists separately from
+the unsaved preview. Real independent Linux clients have passing live/cold reconnect,
+progress/feet/original-byte and authority-boundary checks, but one earlier party-snapshot
+wait remains unclassified below; later clean runs do not establish its resolution.
+Independent server/store/frontend acceptance remains pending. Bound server report:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/eaa415cc-46fe-47c0-b1df-425026ab5722/friends/server.md`.
+No complete M1/native, M2, M3 or M4 platform acceptance is claimed. Preserve
+legacy gameplay/saves, the sibling and all unrelated findings below.
+
+Current independent M0 evidence:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/ca39bdf9-6de0-4b17-bd73-e10ae47051dd/verified/domain.md`.
+Managed stage evidence/report is adjacent `world.md` and `world-receipts/`; native stage
+receipts, actual viewport captures, corrected failures and current limits are in adjacent
+`godot-receipts/`; the report-only native handoff is
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/eaa415cc-46fe-47c0-b1df-425026ab5722/friends/native-handoff.md`.
+Current post-stream native observation is 60 FPS / 2.71 ms
+physics on Intel GL, not a Windows/NVIDIA or full-route benchmark. Native world-edge/long-travel,
+complete appearance/audio/control breadth, full cooperative combat/contention/inn/route
+coverage and distributions remain the plan's later acceptance work.
+
+## Interactive C# client — independent/platform/expedition acceptance pending
+
+Latest exact-tree two-peer frontend run is BLOCKED: after Bob's live Resume,
+`InteractiveClientChecks` cannot find **Save + Leave (stop owned host)** after Escape;
+Alice then times out waiting for departure. Panel/focus/input/lifecycle cause is unknown.
+Both clients exited1/reaped; owned server exited0/reaped with both heroes' earned coin
+state retained. Earlier Host/Join/cold passes and final Solo pass do not erase this
+failure. The final Goals visibility-only fix is confirmed in source and the actual
+`interactive-solo-final/Alice-launcher.png`; no Goals finding remains pending.
+Next action: bounded classification of the post-Resume menu/leave failure before accepting
+the current two-peer frontend. Evidence and exact failed/pass receipts are in the recovery
+report linked below; do not waive as timing or identify it with the older sync UNKNOWN.
+
+Normal `csharp/Game` now uses real created heroes, native views/controls/panels and
+visible save/error status from authoritative ENet snapshots. Solo/Host launch the
+same executable as an owned headless child; Join uses an address and port; private
+reconnect records bind endpoint/world/hero. Explicit native fixtures remain unsaved.
+Focused Linux windowed checks cover actual Host/Join/Solo/Resume buttons, two peers,
+real equipment removal and vendor sale for coins, live guest reconnect, durable save/
+leave/child shutdown, cold world/hero/portable/feet continuity, distinct loopback-interface
+binding and repeated panel opens. Profile negatives preserve originals and show errors.
+
+Next action: mandatory independent frontend/store/server review and packaged Linux/
+Windows execution; retain historical sync UNKNOWN below. Physical-LAN/human usability,
+exported child/data paths, Windows credential permissions and native storage, full
+combat/loot/skill/site route and contention/inn scenarios remain unaccepted. ENet is
+unencrypted: trusted LAN or secure tunnel only, not public bare-credential exposure.
+Report, actual captures, exact serial service exits/resources and retained failures:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/e77761ff-1db6-471e-a3f5-ca0d0d1a71d9/delivery/client-handoff.md`.
+The original `release/client.md` was never written. Actual receipts remain under
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/0f19f7ee-f65d-4e4e-a463-16d3dcfec150/release/client-receipts/`.
+No release or complete M1/M2/M3/M4 acceptance follows.
+
+## C# shared-ontology gate — single-root scheduling unverified
+
+The active default/CI manifest now schedules all 230 physical YAML roots in deterministic
+sorted order, one unchanged native lint invocation per separately bounded service. Exact
+coverage/no duplicates, native discovery equivalence (including hidden/nested behavior),
+and four fail-closed runner regressions pass. Native rules/imports/warning exits and
+170-second payload caps are unchanged; `scripts/ontology_lint.py` itself is unchanged.
+**Full lint remains BLOCKED:** no production single-root invocation has run. The interim
+8-root shard completed only 2/8 before exit124 (170.749 s, 414.5 MiB, zero swap). Its owner
+wrapper timed out before collecting a wait exit; recovered service status/journal prove
+exit124 and no surviving lint children, not a successful owner receipt. Its cause is
+unknown. All original and interim failed receipts remain preserved.
+
+The interim native equivalence/negative suite passed 8 tests (166.528 s service); final
+single-root discovery/coverage regression passed separately (11.030 s). A further preflight
+observed 5.1 GiB available but load31.86 on8 CPUs, CPU pressure92.4% and IO pressure61.4%.
+These are observations, not causal proof. Supervisor directed immediate handoff rather than
+further native work: production single-root lint, fresh scratch Mermaid drift and outstanding
+C# groups were not run. Packaging must independently preflight this host before expensive work.
+Next action on a suitably provisioned runner: locked-shell `scripts/check_csharp.sh --group
+ontology --output /absolute/fresh/ontology`; every root and the scratch Mermaid comparison
+must actually pass, then run outstanding groups once. No unsafe legacy full gate.
+Correction report: output `466001c6-3787-462a-893d-ca76121ac600/corrections/ontology-gate.md`;
+receipts: `build/csharp/receipts/ontology-correction/` plus adjacent red receipts.
+
+The original native directory lint reached only 25/230 completed roots before its
+170-second payload limit (exit124, service170.219 s,1 GiB peak,zero swap), not a directory
+pass. Original canonical Mermaid regeneration passed47.524 s; read-only drift is still
+pending. Artifact preparation does not imply shared-gate acceptance. Original gate report:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/e77761ff-1db6-471e-a3f5-ca0d0d1a71d9/delivery/gates.md`.
+Exact evidence:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/e77761ff-1db6-471e-a3f5-ca0d0d1a71d9/delivery/gate-receipts/ontology-lint/`.
+
+## C# current gate co-op cold-phase reconnect — BLOCKED
+
+The new locked-shell full `tests/csharp/run_coop.py` run failed in the cold phase:
+Bob reaches the live-reconnect wait, then fails `CoopScenario.cs:165`, “Live reconnect
+binds resident to a fresh server session”. Alice completes; all six owned processes
+are reaped (Bob cold exit1, others exit0), both server phases save and stop cleanly.
+Cold identity/portable progress/feet checks passed for both before this failure.
+Server logs show a 10312 ms native preparation on the surviving reconnect; this is
+an observation, not a diagnosis of Bob's failure or permission to change deadlines.
+No retry, transport fix, tolerance change or timing waiver was applied. Next action:
+classify the failed reconnect from both retained safe receive timelines and server logs
+before current co-op gate acceptance. This does not resolve or identify the historical
+party-snapshot UNKNOWN or the separate frontend menu failure.
+Evidence:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/e77761ff-1db6-471e-a3f5-ca0d0d1a71d9/delivery/gate-receipts/coop-final/`
+(`cold/resume-bob.log`, `cold/resume-server.log`, `cold/processes.json`, service exit1,
+122.244 s, 1.2 GiB peak, zero swap).
+
+## C# party-snapshot wait — historical cause UNKNOWN
+
+One expanded independent-process attempt, `friends/server-receipts/coop-accepted/`,
+stalled Alice's “Two independent peers share a world” snapshot wait while Bob observed
+the party and reached its checkpoint barrier. That attempt did not retain Alice's
+transport diagnostic or identify whether the wait was transport, lifecycle or harness
+behavior. Later diagnostic and native-resource-retirement runs pass; they do not prove
+a cause/resolution of this failure. All owned children were reaped.
+
+Independent scoped review found no recoverable packet/ACK timeline or Alice transport
+diagnostic for that historical attempt: cause **UNKNOWN**, not fixed or waived as timing.
+The current Linux loopback interface separately passes a minimized normal-action late-join
+regression (both clients observe two players before movement/save, then fresh two-player
+snapshots) and the existing full live/cold scenario. No transport behavior was changed.
+Safe per-client receive timelines, timestamped checks, harness startup/barrier times and
+server admitted counts now accompany future runs. Report and exact bounded receipts:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/0f19f7ee-f65d-4e4e-a463-16d3dcfec150/release/sync.md`.
+
+Affected scope: new `csharp/Game/Meta/{ServerSession,ClientSession}.cs` / `Tests/CoopScenario.cs`
+only; no legacy applicability claimed. Next action: independent acceptance review of this
+regression/evidence before release/network acceptance; frontend work on the demonstrated
+transport was separately authorized and does not waive this UNKNOWN. Capture both
+client timelines plus server/harness logs if it recurs. Current passes do not resolve the
+historical cause or qualify human/physical-LAN/Windows play. Historical evidence root:
+`/home/theta/.pi-game-dev/sessions/--home-theta-repos-pixlnd--/subagent-artifacts/outputs/eaa415cc-46fe-47c0-b1df-425026ab5722/friends/server-receipts/`.
+
 ## Host memory exhaustion — do not restart the full local gate
 
 `fbd39ca`'s post-commit LinkML suite was interrupted at 23:48:18 UTC on Nov 24, coincident with a global OOM killing Python 3.12 (13.3 GiB resident, only 124 KiB swap free). Its terminal scope also stopped. The last test logged was `StructuredWorldTests.test_same_contract_metadata_mutations`; no evidence identifies the allocating test or object. The later 06:39 UTC power-off was requested via `systemctl`, not an immediate kernel reboot. The worker recorded exit 143, unknown command exit, and missing `drained.json`; the shell's zero is not a pass. Preserve the attempt and detached checkout. Before any new local full gate, isolate its RAM/swap consumption and address the missing cleanup proof without fabricating a receipt. Evidence: `/home/theta/.pi-game-dev/recovery/pixlnd-host-oom-20261125.z4x84QjR/`.
@@ -265,16 +520,6 @@ consequences are unqualified. A separate fail-closed characterization/dispositio
 needed; no incidental guard is selected. Evidence:
 `/home/theta/.pi-game-dev/recovery/pixlnd-quality-gate-refactor/task4-7446c92/safety-extra-original.log`
 and sibling `safety-extra-comparison.json`, case `integer-equipment-key`.
-
-## Deposit yield outside its declared reference range
-
-Scope: `ontology/instances/deposits.json` vs `ontology/schema` `deposit-source-row.yields`
-(range `ingredient`). The sandstone deposit (aid 134) yields `"sandstone"`, which is a
-material id, not an ingredient id; the old GDScript validator never checked deposit yields.
-Found by the generic catalog-reference check in `scripts/ontology_bind.py` (branch
-`feat/generated-domain-model`), which tolerates exactly this one diagnostic as `KNOWN_FINDINGS`.
-Next: owner decides between widening the range (ingredient or material) and changing the data;
-then remove the `KNOWN_FINDINGS` entry.
 
 ## Older local gate — unresolved lifetime and missing exit receipt
 

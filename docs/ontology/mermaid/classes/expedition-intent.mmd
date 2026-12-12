@@ -1,0 +1,12 @@
+ classDiagram
+    class `Expedition-intent`
+    click `Expedition-intent` href "../Expedition-intent"
+      `Expedition-intent` : direction
+      `Expedition-intent` : kind
+        `Expedition-intent` --> "1" `ExpeditionIntentKind` : kind
+        click `ExpeditionIntentKind` href "../ExpeditionIntentKind"
+      `Expedition-intent` : pressed
+      `Expedition-intent` : proposal
+      `Expedition-intent` : sequence
+      `Expedition-intent` : session
+      `Expedition-intent` : target

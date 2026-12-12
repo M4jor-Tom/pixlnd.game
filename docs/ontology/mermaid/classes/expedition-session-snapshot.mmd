@@ -1,0 +1,12 @@
+ classDiagram
+    class `Expedition-session-snapshot`
+    click `Expedition-session-snapshot` href "../Expedition-session-snapshot"
+      `Expedition-session-snapshot` : actors
+        `Expedition-session-snapshot` --> "1..*" `Expedition-actor-snapshot` : actors
+        click `Expedition-actor-snapshot` href "../Expedition-actor-snapshot"
+      `Expedition-session-snapshot` : clock
+      `Expedition-session-snapshot` : inn_proposal
+        `Expedition-session-snapshot` --> "0..1" `Expedition-inn-proposal` : inn_proposal
+        click `Expedition-inn-proposal` href "../Expedition-inn-proposal"
+      `Expedition-session-snapshot` : sequence
+      `Expedition-session-snapshot` : session

@@ -35,6 +35,15 @@ class OntologyBindTest(unittest.TestCase):
     def test_current_references_resolve(self):
         self.assertEqual(bind.reference_errors(self.catalogs), [])
 
+    def test_deposit_ingredient_or_material(self):
+        catalogs = copy.deepcopy(self.catalogs)
+        catalogs["deposits"] = bound("deposits")
+        self.assertEqual(bind.reference_errors(catalogs), [])
+        for target in ("unknown-resource", "ranger"):
+            catalogs["deposits"]["entries"][3]["value"]["yields"] = target
+            errors = bind.reference_errors(catalogs)
+            self.assertTrue(any("unknown ingredient/material" in e for e in errors), errors)
+
     def test_dangling_references_are_reported(self):
         catalogs = copy.deepcopy(self.catalogs)
         catalogs["specializations"]["entries"][0]["value"]["class"] = "bard"

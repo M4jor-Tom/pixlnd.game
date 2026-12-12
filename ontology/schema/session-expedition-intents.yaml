@@ -1,0 +1,55 @@
+id: https://w3id.org/pixlnd/session-expedition-intents
+name: pixlnd-session-expedition-intents
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+classes:
+  expedition-intent:
+    class_uri: pixlnd:expedition-intent
+    description: Client intention only; session-bound hero and sequence are authenticated before mutation.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      session: {"alias": "session", "slot_uri": "pixlnd:expedition-intent/session", "description": "session of expedition-intent.", "range": "string", "required": true, "pattern": "^.+$"}
+      sequence: {"alias": "sequence", "slot_uri": "pixlnd:expedition-intent/sequence", "description": "sequence of expedition-intent.", "range": "integer", "required": true, "minimum_value": 0}
+      kind: {"alias": "kind", "slot_uri": "pixlnd:expedition-intent/kind", "description": "kind of expedition-intent.", "range": "ExpeditionIntentKind", "required": true}
+      target: {"alias": "target", "slot_uri": "pixlnd:expedition-intent/target", "description": "target of expedition-intent.", "range": "string"}
+      direction: {"alias": "direction", "slot_uri": "pixlnd:expedition-intent/direction", "description": "direction of expedition-intent.", "range": "double", "multivalued": true, "minimum_cardinality": 3, "maximum_cardinality": 3}
+      pressed: {"alias": "pressed", "slot_uri": "pixlnd:expedition-intent/pressed", "description": "pressed of expedition-intent.", "range": "boolean"}
+      proposal: {"alias": "proposal", "slot_uri": "pixlnd:expedition-intent/proposal", "description": "proposal of expedition-intent.", "range": "string"}
+    rules:
+    - {"preconditions": {"slot_conditions": {"kind": {"equals_string_in": ["move"]}}}, "postconditions": {"slot_conditions": {"direction": {"required": true}}}, "elseconditions": {"slot_conditions": {"direction": {"value_presence": "ABSENT"}}}}
+    - {"preconditions": {"slot_conditions": {"kind": {"equals_string_in": ["jump", "sprint", "climb", "basic_attack", "special_attack", "class_skill_1", "class_skill_2", "class_skill_3", "class_skill_4", "dodge"]}}}, "postconditions": {"slot_conditions": {"pressed": {"required": true}}}, "elseconditions": {"slot_conditions": {"pressed": {"value_presence": "ABSENT"}}}}
+    - {"preconditions": {"slot_conditions": {"kind": {"equals_string_in": ["interact", "pick_up", "equip", "unequip", "buy", "sell", "spend_skill"]}}}, "postconditions": {"slot_conditions": {"target": {"required": true}}}, "elseconditions": {"slot_conditions": {"target": {"value_presence": "ABSENT"}}}}
+    - {"preconditions": {"slot_conditions": {"kind": {"equals_string_in": ["inn_accept", "inn_refuse", "inn_cancel"]}}}, "postconditions": {"slot_conditions": {"proposal": {"required": true}}}, "elseconditions": {"slot_conditions": {"proposal": {"value_presence": "ABSENT"}}}}
+enums:
+  ExpeditionIntentKind:
+    enum_uri: pixlnd:ExpeditionIntentKind
+    description: Restart ExpeditionIntentKind wire alternatives.
+    permissible_values:
+      move: {}
+      jump: {}
+      sprint: {}
+      climb: {}
+      basic_attack: {}
+      special_attack: {}
+      class_skill_1: {}
+      class_skill_2: {}
+      class_skill_3: {}
+      class_skill_4: {}
+      dodge: {}
+      interact: {}
+      pick_up: {}
+      equip: {}
+      unequip: {}
+      buy: {}
+      sell: {}
+      spend_skill: {}
+      respec: {}
+      inn_propose: {}
+      inn_accept: {}
+      inn_refuse: {}
+      inn_cancel: {}

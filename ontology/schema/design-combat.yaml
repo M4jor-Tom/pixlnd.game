@@ -7,6 +7,7 @@ default_prefix: pixlnd
 imports:
 - linkml:types
 - combat
+- design-expedition
 - design-combat-runtime-cost-strike
 - design-combat-ability-runtime
 - design-combat-ability-runtime-modifiers

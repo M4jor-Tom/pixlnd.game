@@ -1,3 +1,87 @@
+# C# local and CI quality gate
+
+The active default is `scripts/check_csharp.sh`, not the historical runner below.
+Use the revision/hash-locked `csharp-nixpkgs` shell: .NET **8.0.427** and Godot
+**4.7.2 .NET**, with project-local locked NuGet and schema Python environments.
+Do not run the unsafe legacy full gate, old entire LinkML suite or
+`pre-commit run --all-files` on this host. Existing lost-drain/OOM evidence is unchanged.
+
+```sh
+nix develop --no-update-lock-file -c pre-commit install
+# Remove previously installed background/push hooks; no new post-commit/pre-push hook.
+nix develop --no-update-lock-file -c pre-commit uninstall --hook-type post-commit --hook-type pre-push
+nix develop --no-update-lock-file -c bash scripts/check_csharp.sh --output /absolute/fresh/checks
+# Discovery only (no expensive work):
+bash scripts/check_csharp.sh --list
+```
+
+The heavyweight `csharp-quality` pre-commit hook is manual-only; it does not run on
+ordinary commits. Invoke it explicitly with `pre-commit run csharp-quality --hook-stage
+manual` when desired. `Quality` CI still runs the complete serial manifest, including
+`dotnet format csharp/Pixlnd.sln --no-restore --verify-no-changes`. CI uses Xvfb for
+real windowed clients, retains all actual logs/captures even on failure, and has
+read-only repository permissions. `release.yml` is manual/read-only and calls the
+same prerequisite job; it no longer pushes a tag or publishes any rolling release.
+The next packaging worker can add platform artifact jobs there without restoring publication.
+It is not a packaged-game receipt or a substitute for clean Windows/Linux execution.
+
+| Group | Checks |
+|---|---|
+| `tooling` | Existing repository ruff lint, Python/Bash size/complexity, 150-line schema cap; active-entrypoint/runner regressions |
+| `build` | Four-project solution, locked serial restore; .NET 8 analyzers and compiler warnings-as-errors, no shared compiler |
+| `format` | `dotnet format --no-restore --verify-no-changes`; whitespace and configured warning-level style diagnostics, not informational SDK refactoring suggestions |
+| `generated` | Compile fresh whole-domain render and byte drift check, live schema/manifest/codegen contract, compiled generation checks |
+| `ontology` | Native lint equivalence/fail-closed regressions, serial one-physical-root lint services (zero diagnostics), read-only complete canonical Mermaid drift |
+| `schema` | Restart precision declarations and current binder/reference negatives |
+| `domain` | Native JSON Schema and reversible all-source oracle, generated typed admission/roundtrips/negatives and save graph checks |
+| `managed` | Simulation and fault-injected atomic store/cold-process/original-byte protection |
+| `native` | World/geography/controls/combat, protocol/authority physics and private profile negatives |
+| `coop` | Minimized late-join and full independent ENet clients, live/cold reconnect, durable save/original-byte protection |
+| `frontend` | Real windowed Solo; Host/Join buttons, live Resume and subsequent cold Resume |
+
+Use `--group NAME --output /absolute/fresh/group-receipts` for a focused receipt. Build
+before formatting/tests; regenerate before drift verification after changing generator or
+compilation policy. Each group fails immediately; omitted groups are **not run**, not green.
+Generated output is never manually formatted; fix the generator and regenerate.
+No `NoWarn`, diagnostic exclusion or success-on-error fallback is introduced.
+
+The controller serializes this checkout and refuses any still-active C# service from an
+interrupted invocation. Every payload runs under a unique `systemd --user` cgroup:
+ordinary **2 GiB / zero swap / 180 s**, 170 s payload; co-op/frontend aggregate
+**3 GiB / zero swap / 240 s**, 225 s payload. TasksMax=128; TimeoutStopSec=5;
+KillMode=control-group. At least cap + 1 GiB available memory is required before each.
+The owner allows another 30 s beyond the service deadline, retains command/PATH,
+memory-before, output, actual wait exit and service Result/ExecMainStatus/MemoryPeak/
+MemorySwapPeak/TasksCurrent. Nonzero status, timeout/OOM or ordinary native warning/error
+blocks the check; no retry or error suppression. Child runners separately retain owned
+process argv/exits/reaping. The gate does not clear unrelated historical lifetime blockers.
+
+Run the controller on Linux with a functioning user systemd manager and explicit locked
+PATH. A headless display is sufficient only for `native`/`coop`; `frontend` needs a real
+rendering display or Xvfb, not `--headless`. Source-run regressions are not human/hardware
+or physical-LAN acceptance. The controller removes `LD_LIBRARY_PATH` from services;
+`csharp_python.sh` scopes `PIXLND_SCHEMA_LIBRARY_PATH` to schema Python only.
+
+Bound GDScript instances, mutation suites and the old full LinkML test inventory are
+not current C# consumers. Their tools/tests/evidence remain intact and unexecuted;
+whole-domain drift/native source admission replace those generated-consumer checks.
+Directory lint schedules every physical YAML root in sorted order, one root per bounded
+service (currently 230 roots). Native discovery equivalence and exact-once coverage are
+regression-checked, including nested/hidden directory and file behavior. Native imports,
+pinned rules and warning/error exits are unchanged. Each root is a distinct manifest command,
+not a wrapper inside one 170-second payload. The default gate and CI use the same manifest.
+
+Canonical Mermaid and directory lint remain active shared-schema checks, independent
+of the C# consumer; stale diagrams block that check without blocking artifact preparation.
+Independent reviewer acceptance and current frontend/platform blockers remain in HANDOFF.
+
+---
+
+# Historical runner reference — inactive, do not execute during restart
+
+The remainder preserves the old runner's recovery/protocol documentation. Its commands,
+branch and hook/CI descriptions are historical, **not current default instructions**.
+
 # Local and CI quality gate
 
 ## Install the local hook

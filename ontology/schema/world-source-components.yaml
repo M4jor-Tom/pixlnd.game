@@ -115,7 +115,7 @@ classes:
       interactor: {"alias": "interactor", "domain": "berld-static-header-components", "slot_uri": "pixlnd:berld-static-header-components/interactor", "range": "int64", "required": true, "description": "Source signed i64 CreatureId component; no universal empty sentinel selected."}
   deposit-ingredient-yield:
     class_uri: pixlnd:deposit-ingredient-yield
-    description: "Deposit-scoped logical ingredient yield interval, not an emitted quantity or distribution. The inherited ingredient reference and required minimum/maximum describe the fixed 1–3 interval. Raw deposit catalog yields remain ingredient strings; reference existence and midnight renewal remain separate."
+    description: "Deposit-scoped logical ingredient yield interval, not an emitted quantity or distribution. The inherited ingredient reference and required minimum/maximum describe the fixed 1–3 interval. Raw deposit catalog yields are ingredient or material strings; this ingredient-only interval is a qualified subcase; reference existence and midnight renewal remain separate."
     see_also: ["../domain/3_Classes.md#deposit", "../schema/associations.yaml#ingredient-yield", "../schema/world-catalog.yaml#deposit-yields"]
     is_a: ingredient-yield
     slot_usage:

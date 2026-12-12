@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/M4jor-Tom/linkml-csharp",
+  "revision": "aea76c127cb05bb5afc0aee1a09144b788795c6f",
+  "archive": "vendor/linkml-csharp-aea76c1.tar.gz",
+  "archiveSha256": "69c1cac9a2d6bd304f0d816bdc42d04e2fddaa4d8e4a37e82e9e165d4e2340c7",
+  "sourceTarSha256": "bb57deaa0a5031d9e21625e8f7dcaa01a585dbfdd1fdf9b8b5d813c4041ef956",
+  "packageVersion": "0.1.0",
+  "linkmlVersion": "1.12.1"
+}

@@ -1,6 +1,9 @@
  classDiagram
     class `Generator-design-movement`
     click `Generator-design-movement` href "../Generator-design-movement"
+      `Generator-design-movement` : climb
+        `Generator-design-movement` --> "1" `Generator-design-climb` : climb
+        click `Generator-design-climb` href "../Generator-design-climb"
       `Generator-design-movement` : doc
       `Generator-design-movement` : fall_damage
         `Generator-design-movement` --> "1" `Generator-design-movement-fall-damage` : fall_damage

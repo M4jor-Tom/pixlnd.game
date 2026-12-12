@@ -1,0 +1,15 @@
+ classDiagram
+    class `Portable-pet-save`
+    click `Portable-pet-save` href "../Portable-pet-save"
+      `Portable-pet-save` : boss_origin
+      `Portable-pet-save` : cage
+        `Portable-pet-save` --> "1" `Expedition-pet-cage` : cage
+        click `Expedition-pet-cage` href "../Expedition-pet-cage"
+      `Portable-pet-save` : creature
+        `Portable-pet-save` --> "1" `Creature` : creature
+        click `Creature` href "../Creature"
+      `Portable-pet-save` : hydration
+      `Portable-pet-save` : id
+      `Portable-pet-save` : level
+      `Portable-pet-save` : name
+      `Portable-pet-save` : xp

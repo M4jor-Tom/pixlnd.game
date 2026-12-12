@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Generated/domain-manifest.json" />
+  </ItemGroup>
+</Project>

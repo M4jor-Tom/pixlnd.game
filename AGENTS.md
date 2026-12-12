@@ -6,13 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Cube World rebuild in Godot 4.7.2 + GDScript, developed **ontology-first**. `ontology/` is the
-source of truth; `game/` only consumes it and never redefines it.
+Cube World rebuild in Godot **4.7.2 .NET / C#**, SDK **8.0.427**, developed
+**ontology-first**. `ontology/` is the source of truth; `csharp/` consumes it.
+The root Godot project and `game/` are preserved legacy code, not the default launcher
+or current gate. New C# storage never discovers or migrates legacy saves.
 
 Three files describe the whole repo, read them in this order before doing anything:
 1. `docs/HANDOFF.md` — pending continuation and active authority/blockers; empty when none remain.
 2. `ontology/README.md` + `ontology/domain/index.md` — classes, relations, §5 constraints, §6 generators.
-3. `game/README.md` — folder-per-§3-section table, slice workflow, gotchas and headless checks.
+3. `csharp/Game/README.md` — normal Solo/Host/Join, durable saves, native checks and limits.
+   Also read `docs/csharp-restart-plan.md` for current stage authority and resource ceilings.
 
 ## Sync rule (step 0 of any domain-touching task)
 
@@ -39,33 +42,42 @@ receipts in managed evidence rather than a completed-bug history.
 
 ## Commands
 
-The [quality gate](docs/quality-checks.md) runs the same formatting, essential lint, ontology and headless
-checks on demand locally and in GitHub Actions. Install once per clone with
-`nix develop --no-update-lock-file -c pre-commit install`; run manually with
-`bash scripts/quality_gate.sh` (the same complete manual manifest as CI).
-Short gates (ruff, LinkML module size, generated diagrams/instances) block the commit.
-Host commits do not queue the full suite; CI runs it. Explicit `bash scripts/gate.sh start [rev]` queues a run, not a pass. `bash scripts/gate.sh check [rev]` shows state/log and succeeds only for a validated
-same-tree pass; normal pushes do not require a local receipt. Attempts/logs are retained under the common
-Git dir's `pixlnd-gate/v4/<tree>/`; the Linux host needs `python3` on PATH for the lifetime
-guardian (the suite's pinned interpreter is unchanged). After interruption inspect evidence
-and explicitly `start` again after kernel drain. Lost guardian proof blocks cleanup and new
-expensive work across trees; a free lock is not proof. Never signal by PID alone.
-The independent CI Quality job is still required; see the quality-gate guide for recovery.
+Use the locked default C# shell and [current quality gate](docs/quality-checks.md).
+No global installation, sibling writes or legacy save migration. Do not run
+`scripts/quality_gate.sh`, `scripts/gate.sh start`, `scripts/checks.sh`, the legacy
+entire LinkML suite or `pre-commit run --all-files` on this host. Their retained
+lifetime/OOM findings in HANDOFF are not cleared by the C# cutover.
 
 ```bash
-nix develop -c godot                                        # play (add -- --class=ranger|mage|rogue)
-nix develop -c godot --headless -s ontology/validate.gd     # §5 constraints, must be 0 errors
-nix develop -c godot --headless --quit                      # autoload + main scene boot check
-timeout 150 nix develop -c godot --headless -s game/combat/test_defence.gd   # one test
-nix develop -c godot -s game/combat/test_defence.gd         # same test, windowed (drop --headless)
-./monitors/godot_threads.sh                                 # while the game runs: red = physics spiral
+nix develop --no-update-lock-file -c pre-commit install
+nix run .                                                  # C# source launcher, from checkout
+nix develop --no-update-lock-file -c bash scripts/check_csharp.sh --output /absolute/fresh/checks
+nix develop --no-update-lock-file -c bash scripts/check_csharp.sh --group domain --output /absolute/fresh/domain
 ```
 
-Headless tests are plain `extends SceneTree` scripts under `game/`, `ontology/` and `tests/ontology/`; `game/README.md`
-lists every check with what it covers. Always run them under `timeout` — an error after an `await`
-leaves the tree running forever. Never `pkill -f <script>`, it matches your own shell.
+The heavyweight `csharp-quality` pre-commit hook is manual-only and does not run on
+ordinary commits. `Quality` CI still runs the complete C# manifest, including formatting.
+Each check runs serially in its own zero-swap cgroup: ordinary 2 GiB/180 s (170 s
+payload), co-op and windowed clients aggregate 3 GiB/240 s (225 s payload), with
+cleanup/owner margins. Do not wrap the entire multi-group gate in one 180-second service.
+Explicit groups are focused receipts, never a full-gate pass. Actual exits, native
+diagnostics, service peak memory and process completion matter; no retries/suppression
+after an abort, timeout or memory kill. Engine processes remove host `LD_LIBRARY_PATH`;
+only schema Python receives `PIXLND_SCHEMA_LIBRARY_PATH`. Keep the shell's explicit PATH.
 
-## Architecture
+The manual delivery workflow is an artifact-only prerequisite seam; Windows/Linux
+packaging and native platform acceptance remain separate.
+
+## Current architecture
+
+`csharp/Domain/Generated/` consumes the **whole** schema import closure. Never hand-edit
+or hand-format generated code; fix the generator and regenerate, then check drift.
+`Pixlnd.Domain` admits all canonical source data. The dedicated Godot ENet authority
+owns simulation and atomic checkpoints even for Solo/Host; normal native clients
+consume snapshots, never authoritative client-authored outcomes. See `csharp/README.md`.
+Treat the explicit native preview fixtures as unsaved test arrangements, not normal play.
+
+## Legacy-only architecture (preserved, not the default)
 
 - `OntologyDB` (autoload, `game/ontology_db.gd`) uses `game/domain/domain.gd` for raw configurations and bound catalogs;
   it aborts on load diagnostics or a missing default ruleset. Read-only for the whole run.
@@ -76,7 +88,7 @@ leaves the tree running forever. Never `pkill -f <script>`, it matches your own 
 - Mutable state (world, characters, inventory) belongs to save-data (§3.7), not to the autoload.
 - `game/` folders mirror `ontology/domain/index.md §3`: `world/ entities/ combat/ items/ progression/ missions/ meta/`.
 
-## Gotchas beyond the two above
+## Legacy-only gotchas beyond the two above
 
 - `@onready` vars are null when `setup()` is called from a `SceneTree._init` test → use `$Node` inside `setup()`.
 - `--headless --write-movie` crashes (exit 134); the movie writer needs the windowed form in `game/README.md`,

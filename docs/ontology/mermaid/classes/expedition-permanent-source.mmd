@@ -1,0 +1,9 @@
+ classDiagram
+    class `Expedition-permanent-source`
+    click `Expedition-permanent-source` href "../Expedition-permanent-source"
+      `Expedition-permanent-source` : key
+      `Expedition-permanent-source` : kind
+        `Expedition-permanent-source` --> "1" `PersonalPermanentSourceKind` : kind
+        click `PersonalPermanentSourceKind` href "../PersonalPermanentSourceKind"
+      `Expedition-permanent-source` : land
+      `Expedition-permanent-source` : reward

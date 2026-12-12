@@ -1,5 +1,51 @@
 # TODO — implementation work postponed by shipped slices
 
+## C# restart
+
+Whole typed source admission and independent M0 verification are accepted. Managed
+simulation and pure gameplay checks exist; [native integration](../../csharp/Game/README.md)
+now has focused world/controller/combat and windowed checks. Independent managed/native
+implementation review and a complete earned six-site route remain pending in
+[HANDOFF](../HANDOFF.md). Dedicated ENet/store/native-physics integration now has focused
+Linux loopback/live/cold-reconnect checks, not complete M1/M2/M3 or desktop distribution acceptance.
+
+- [ ] Execute the [domain-first C# restart plan](../csharp-restart-plan.md): whole typed
+  schema generation/admission before gameplay, then native six-site cooperative expedition,
+  multihero saves, C# quality checks and complete Windows/Linux distributions. Legacy checked
+  boxes below are not C# acceptance. The plan's hybrid-coverage matrix retains approved
+  launch systems beyond the first expedition; none is silently removed or marked complete.
+
+Managed restart ceilings (not changes to approved hybrid requirements):
+- [ ] Independently review and qualify the snapshot-only Solo/Host/Join frontend, private
+  endpoint/world/hero reconnect records and native save/error UI; these now have focused
+  Linux windowed live/cold checks, not complete M2/M3 acceptance. Qualify public-network
+  transport security/admission and Windows credentials/storage. `RemoteView.UpdateView`'s
+  `ponytail:` direct snapshot poses have no interpolation; add it when measured motion quality
+  requires it. Complete human LAN, full combat/loot/skill/site route and contention/inn checks.
+  Profile streamed JSON admission before raising
+  `Storage/AtomicFile.cs`'s `ponytail:` 64 MiB payload ceiling (`save-data` / `expedition-checkpoint`).
+  Implement a delivery queue before admitting nonempty undelivered `saved-reward` payloads;
+  `Checkpoint.cs` currently fails closed outside its emitted metadata-only pending rewards.
+- [ ] Profile `ServerSession.SendSnapshot`'s `ponytail:` full interested-land replication ceiling
+  (`multiplayer-mode` / `expedition-session-snapshot`); use deltas when measured bandwidth warrants
+  it. Stage `ServerPhysics.Synchronize`'s synchronous peer-region build if measured join stalls
+  are unacceptable; keep authority collision complete before admitting actions. Full two-client
+  combat/shared pickup/stock/inn/midnight scenarios and human viewports remain acceptance work.
+- [ ] Replace `WorldGenerator.NaturalHeight`'s `ponytail:` heightfield ceiling with final
+  volumetric caves/overhangs under `gen-terrain`; native heightfield voxel meshing/collision
+  exists, not final volumetric terrain.
+- [ ] Replace `EnemyAi`'s fallback `ponytail:` direct-steering ceiling for non-native hosts.
+  The native adapter supplies capsule-checked local navigation under `ai-behavior` /
+  `design.spawns.ai`; replace `NativePhysics.FindPath`'s `ponytail:` 1024-node search ceiling
+  with streamed navigation meshes for long labyrinth routes. Verify final boss/door routing.
+- [ ] Complete native appearance/head/hair/skin breadth, audio/full feel bundles, advanced
+  settlement/art, remaining Tab/lamp/pet/crafting/chat controls, native world-edge/long-travel
+  characterization and an earned fresh six-site route under the restart plan. Focused native
+  fixture kills/pickup/point spending and viewport captures do not complete these requirements.
+- [ ] Complete enemy combo/passive fidelity and non-healing consumables
+  (elixirs/beverages/bombs); these are not satisfied by the checked healing channels,
+  ambient `gen-spawns`, rolled gear stats or whole-domain admission.
+
 Every slice ships the lazy version and lists here what it skipped. Each line names the ontology
 class or generator that governs it (`ontology/domain/index.md`) and, where one exists, the `ponytail:` comment in
 code. Pick an item → sync rule (ontology first) → `router`. Not listed: §3 sections no slice has

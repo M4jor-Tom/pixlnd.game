@@ -1,0 +1,59 @@
+id: https://w3id.org/pixlnd/session-expedition
+name: pixlnd-session-expedition
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+- save-expedition
+- session-expedition-intents
+classes:
+  expedition-session-hello:
+    class_uri: pixlnd:expedition-session-hello
+    description: Pre-admission protocol and catalog compatibility; credentials are not portable hero data.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      protocol: {"alias": "protocol", "slot_uri": "pixlnd:expedition-session-hello/protocol", "description": "protocol of expedition-session-hello.", "range": "integer", "required": true, "minimum_value": 1, "maximum_value": 1}
+      ontology-hash: {"alias": "ontology-hash", "slot_uri": "pixlnd:expedition-session-hello/ontology-hash", "description": "ontology-hash of expedition-session-hello.", "range": "string", "required": true, "pattern": "^[0-9a-f]{64}$"}
+      hero: {"alias": "hero", "slot_uri": "pixlnd:expedition-session-hello/hero", "description": "hero of expedition-session-hello.", "range": "string", "required": true, "pattern": "^.+$"}
+  expedition-session-ack:
+    class_uri: pixlnd:expedition-session-ack
+    description: Server acknowledgement bound to a session sequence; rejection never mutates authoritative state.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      session: {"alias": "session", "slot_uri": "pixlnd:expedition-session-ack/session", "description": "session of expedition-session-ack.", "range": "string", "required": true, "pattern": "^.+$"}
+      sequence: {"alias": "sequence", "slot_uri": "pixlnd:expedition-session-ack/sequence", "description": "sequence of expedition-session-ack.", "range": "integer", "required": true, "minimum_value": 0}
+      accepted: {"alias": "accepted", "slot_uri": "pixlnd:expedition-session-ack/accepted", "description": "accepted of expedition-session-ack.", "range": "boolean", "required": true}
+      diagnostics: {"alias": "diagnostics", "slot_uri": "pixlnd:expedition-session-ack/diagnostics", "description": "diagnostics of expedition-session-ack.", "range": "string", "required": true, "multivalued": true}
+  expedition-session-snapshot:
+    class_uri: pixlnd:expedition-session-snapshot
+    description: Runtime-only server snapshot; combat state does not become portable save state.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      session: {"alias": "session", "slot_uri": "pixlnd:expedition-session-snapshot/session", "description": "session of expedition-session-snapshot.", "range": "string", "required": true}
+      sequence: {"alias": "sequence", "slot_uri": "pixlnd:expedition-session-snapshot/sequence", "description": "sequence of expedition-session-snapshot.", "range": "integer", "required": true, "minimum_value": 0}
+      clock: {"alias": "clock", "slot_uri": "pixlnd:expedition-session-snapshot/clock", "description": "clock of expedition-session-snapshot.", "range": "double", "required": true, "minimum_value": 0}
+      actors: {"alias": "actors", "slot_uri": "pixlnd:expedition-session-snapshot/actors", "description": "actors of expedition-session-snapshot.", "range": "expedition-actor-snapshot", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      inn-proposal: {"alias": "inn-proposal", "slot_uri": "pixlnd:expedition-session-snapshot/inn-proposal", "description": "inn-proposal of expedition-session-snapshot.", "range": "expedition-inn-proposal", "inlined": true}
+  expedition-actor-snapshot:
+    class_uri: pixlnd:expedition-actor-snapshot
+    description: Authoritative replicated actor presentation state, not an accepted client transform.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      id: {"alias": "id", "slot_uri": "pixlnd:expedition-actor-snapshot/id", "description": "id of expedition-actor-snapshot.", "range": "string", "required": true}
+      position: {"alias": "position", "slot_uri": "pixlnd:expedition-actor-snapshot/position", "description": "position of expedition-actor-snapshot.", "range": "double", "required": true, "multivalued": true, "minimum_cardinality": 3, "maximum_cardinality": 3}
+      hp: {"alias": "hp", "slot_uri": "pixlnd:expedition-actor-snapshot/hp", "description": "hp of expedition-actor-snapshot.", "range": "double", "required": true, "minimum_value": 0}
+      mp: {"alias": "mp", "slot_uri": "pixlnd:expedition-actor-snapshot/mp", "description": "mp of expedition-actor-snapshot.", "range": "double", "required": true, "minimum_value": 0}
+      stamina: {"alias": "stamina", "slot_uri": "pixlnd:expedition-actor-snapshot/stamina", "description": "stamina of expedition-actor-snapshot.", "range": "double", "required": true, "minimum_value": 0}
+      dead: {"alias": "dead", "slot_uri": "pixlnd:expedition-actor-snapshot/dead", "description": "dead of expedition-actor-snapshot.", "range": "boolean", "required": true}
+  expedition-inn-proposal:
+    class_uri: pixlnd:expedition-inn-proposal
+    description: Explicit proposal for a frozen connected party; any membership change, refusal or cancel aborts without charge.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      id: {"alias": "id", "slot_uri": "pixlnd:expedition-inn-proposal/id", "description": "id of expedition-inn-proposal.", "range": "string", "required": true, "pattern": "^.+$"}
+      initiator: {"alias": "initiator", "slot_uri": "pixlnd:expedition-inn-proposal/initiator", "description": "initiator of expedition-inn-proposal.", "range": "string", "required": true, "pattern": "^.+$"}
+      members: {"alias": "members", "slot_uri": "pixlnd:expedition-inn-proposal/members", "description": "members of expedition-inn-proposal.", "range": "string", "required": true, "multivalued": true, "minimum_cardinality": 1, "list_elements_unique": true}
+      accepted: {"alias": "accepted", "slot_uri": "pixlnd:expedition-inn-proposal/accepted", "description": "accepted of expedition-inn-proposal.", "range": "string", "required": true, "multivalued": true, "list_elements_unique": true}

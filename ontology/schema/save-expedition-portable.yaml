@@ -1,0 +1,57 @@
+id: https://w3id.org/pixlnd/save-expedition-portable
+name: pixlnd-save-expedition-portable
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+- save-character
+- entities-appearance
+- items-artifact
+classes:
+  portable-character-save:
+    class_uri: pixlnd:portable-character-save
+    description: Portable hero composed with existing progression and item wire records; no transient combat state.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      state: {"alias": "state", "slot_uri": "pixlnd:portable-character-save/state", "description": "state of portable-character-save.", "range": "character-state", "required": true, "inlined": true}
+      race: {"alias": "race", "slot_uri": "pixlnd:portable-character-save/race", "description": "race of portable-character-save.", "range": "race", "required": true}
+      name: {"alias": "name", "slot_uri": "pixlnd:portable-character-save/name", "description": "name of portable-character-save.", "range": "string", "required": true, "pattern": "^[\\x20-\\x7e]{2,16}$"}
+      gender: {"alias": "gender", "slot_uri": "pixlnd:portable-character-save/gender", "description": "gender of portable-character-save.", "range": "gender", "required": true}
+      appearance: {"alias": "appearance", "slot_uri": "pixlnd:portable-character-save/appearance", "description": "appearance of portable-character-save.", "range": "appearance", "required": true, "inlined": true}
+      known-recipes: {"alias": "known-recipes", "slot_uri": "pixlnd:portable-character-save/known-recipes", "description": "known-recipes of portable-character-save.", "range": "recipe", "required": true, "multivalued": true, "list_elements_unique": true}
+      key-items: {"alias": "key-items", "slot_uri": "pixlnd:portable-character-save/key-items", "description": "key-items of portable-character-save.", "range": "key-item", "required": true, "multivalued": true, "list_elements_unique": true}
+      artifact-origin-realms: {alias: artifact-origin-realms, slot_uri: 'pixlnd:portable-character-save/artifact-origin-realms', range: portable-origin-realm, required: true, multivalued: true, inlined: true, inlined_as_list: true, description: Portable artifact origin identities independent of the currently joined world.}
+      artifacts: {"alias": "artifacts", "slot_uri": "pixlnd:portable-character-save/artifacts", "description": "artifacts of portable-character-save.", "range": "artifact", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      platinum: {"alias": "platinum", "slot_uri": "pixlnd:portable-character-save/platinum", "description": "Portable Alpha platinum balance, distinct from copper coins.", "range": "integer", "required": true, "minimum_value": 0}
+      pets: {"alias": "pets", "slot_uri": "pixlnd:portable-character-save/pets", "description": "pets of portable-character-save.", "range": "portable-pet-save", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      active-pet: {"alias": "active-pet", "slot_uri": "pixlnd:portable-character-save/active-pet", "description": "active-pet of portable-character-save.", "range": "string", "pattern": "^.+$"}
+  portable-pet-save:
+    class_uri: pixlnd:portable-pet-save
+    description: Owned pet identity and progression without entity combat or world position state.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      id: {"alias": "id", "slot_uri": "pixlnd:portable-pet-save/id", "description": "id of portable-pet-save.", "range": "string", "required": true, "pattern": "^.+$"}
+      creature: {"alias": "creature", "slot_uri": "pixlnd:portable-pet-save/creature", "description": "creature of portable-pet-save.", "range": "creature", "required": true}
+      name: {"alias": "name", "slot_uri": "pixlnd:portable-pet-save/name", "description": "name of portable-pet-save.", "range": "string", "required": true}
+      level: {"alias": "level", "slot_uri": "pixlnd:portable-pet-save/level", "description": "level of portable-pet-save.", "range": "integer", "required": true, "minimum_value": 1}
+      xp: {"alias": "xp", "slot_uri": "pixlnd:portable-pet-save/xp", "description": "xp of portable-pet-save.", "range": "integer", "required": true, "minimum_value": 0}
+      hydration: {"alias": "hydration", "slot_uri": "pixlnd:portable-pet-save/hydration", "description": "hydration of portable-pet-save.", "range": "double", "required": true, "minimum_value": 0}
+      boss-origin: {"alias": "boss-origin", "slot_uri": "pixlnd:portable-pet-save/boss-origin", "description": "boss-origin of portable-pet-save.", "range": "boolean", "required": true}
+      cage: {"alias": "cage", "slot_uri": "pixlnd:portable-pet-save/cage", "description": "cage of portable-pet-save.", "range": "expedition-pet-cage", "required": true, "inlined": true}
+  expedition-pet-cage:
+    class_uri: pixlnd:expedition-pet-cage
+    description: Portable owned cage identity and its one pet; not a combat entity or legacy saved-item kind.
+    see_also: [../domain/3_Classes.md#pet, ../domain/3_Classes.md#save-data]
+    attributes:
+      id: {alias: id, slot_uri: 'pixlnd:expedition-pet-cage/id', range: string, required: true, description: Cage identity.}
+      pet: {alias: pet, slot_uri: 'pixlnd:expedition-pet-cage/pet', range: string, required: true, description: Contained owned pet ID.}
+  portable-origin-realm:
+    class_uri: pixlnd:portable-origin-realm
+    description: Immutable portable artifact origin reference; carries no former world mutable state or lore unlock.
+    see_also: [../domain/3_Classes.md#artifact, ../domain/3_Classes.md#save-data]
+    attributes:
+      id: {alias: id, slot_uri: 'pixlnd:portable-origin-realm/id', range: string, required: true, description: Origin realm identity.}
+      world: {alias: world, slot_uri: 'pixlnd:portable-origin-realm/world', range: string, required: true, description: 'Origin saved-world identity, not generation seed.'}

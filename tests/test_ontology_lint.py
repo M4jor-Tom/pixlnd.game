@@ -18,6 +18,7 @@ from linkml.linter.linter import Linter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import csharp_commands  # noqa: E402
 import ontology_lint  # noqa: E402
 
 
@@ -108,6 +109,27 @@ class OntologyLintTests(unittest.TestCase):
             self.assertIn(len(workers), (1, 2))
             print("NATIVE-LINT-COUNTER", json.dumps([[*row, count] for row, count in sorted(parallel.items())]))
             print("NATIVE-LINT-COMPLETED", len(completed), "workers", len(workers))
+
+    def test_manifest_covers_native_discovery_exactly_once(self):
+        def manifest_paths():
+            return [command[-1] for command in csharp_commands.commands("ontology", Path("/isolated"))
+                    if "scripts/ontology_lint.py" in command]
+
+        expected = list(get_yaml_files(ROOT / "ontology/schema", False))
+        self.assertEqual(Counter(expected), Counter(manifest_paths()))
+        self.assertEqual(manifest_paths(), sorted(expected))
+        with tempfile.TemporaryDirectory() as scratch:
+            checkout = Path(scratch).resolve()
+            root = checkout / "ontology/schema"
+            write_schema(root, "entry")
+            write_schema(root / ".nested", "nested").rename(root / ".nested/nested.yml")
+            write_schema(root, "hidden").rename(root / ".hidden.yaml")
+            (root / ".linkmllint.yaml").write_text("not a schema")
+            (root / "ignored.txt").write_text("not a schema")
+            expected = list(get_yaml_files(root, False))
+            with patch.object(csharp_commands, "ROOT", checkout):
+                self.assertEqual(Counter(expected), Counter(manifest_paths()))
+                self.assertEqual(manifest_paths(), sorted(expected))
 
     def test_zero_diagnostics_and_warning_exit_policy(self):
         with tempfile.TemporaryDirectory() as scratch:

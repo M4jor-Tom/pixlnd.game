@@ -7,6 +7,7 @@ default_prefix: pixlnd
 default_range: string
 imports:
 - linkml:types
+- design-expedition
 - design-items-loot-rarity
 
 classes:
@@ -92,3 +93,10 @@ classes:
         description: Source sets-spawn of generator-design-settlement-inn.
         required: true
         range: boolean
+      sleep:
+        alias: sleep
+        slot_uri: pixlnd:generator-design-settlement-inn/sleep
+        description: Separate agreed clock-skip service, not free recovery.
+        range: generator-design-inn-sleep
+        inlined: true
+        required: true

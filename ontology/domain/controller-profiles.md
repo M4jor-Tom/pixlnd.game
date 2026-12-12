@@ -26,7 +26,7 @@ supplies the 27 physical defaults. The table distinguishes their meanings and co
 | `class-skill-3` | [class-skill-3](controls.md#class-skill-3) press | Assassin Camouflage only here |
 | `class-skill-4` | [class-skill-4](controls.md#class-skill-4) press | Requires a tree ultimate; no Assassin action |
 | `ultimate` | Alias of [class-skill-4](controls.md#class-skill-4) press | Neither a fifth skill nor alternate Assassin Camouflage |
-| `climb` | [climb](controls.md#climb) grab request | Release/detach and conflict handling unselected |
+| `climb` | [climb](controls.md#climb) grab/detach trigger | E routing below selects at most one contextual request |
 | `interact` | [interact](controls.md#interact) press; shared input also requests [pick-up](controls.md#pick-up) and shop [ui-cancel](controls.md#ui-cancel) | Context-specific; not a merged action |
 | `pick-up` | [pick-up](controls.md#pick-up) press | Shares the interact input in the pickup context |
 | `quick-item` | [quick-item](controls.md#quick-item) press | Quick consumable use; selector distinct |
@@ -45,8 +45,8 @@ supplies the 27 physical defaults. The table distinguishes their meanings and co
 
 Captured mouse motion supplies [look](controls.md#look). Panel navigation, selection and activation
 are distinct: selection alone does not equip, use, spend, buy or sell. The list context determines
-the operation. No portable physical panel defaults or general priority among pickup, climb,
-objects and pets follow. Inventory/skills/shop retain [live time](3_Classes.md#hud-element).
+the operation. Outside the desktop expedition routing below, no portable physical panel defaults or
+general priority among pickup, climb, objects and pets follow. Inventory/skills/shop retain [live time](3_Classes.md#hud-element).
 Menu and shop cancellation are distinct, and the ultimate alias cannot create another skill.
 
 No separate physical defaults are selected for separate block, swimming ascent, mount/dismount, glider/boat,
@@ -55,6 +55,25 @@ toggled by M; map manipulation remains unselected.
 [Map operations](controls.md#screens-and-contextual-ui) have unselected physical gestures;
 obsolete source maps are not defaults. No extra inventory alias, standing dodge alias, class chord or
 UI-scale binding is inherited. No rebinding persistence or device-resolved prompts are selected here.
+
+### Desktop expedition routing
+
+In the desktop expedition, native pointer selection never commits an item operation by itself;
+explicit Equip / Use / Spend / Buy / Sell buttons dispatch the selected canonical intention.
+One inventory, skills, shop or system-menu panel owns input at a time. Escape closes the
+active panel and consumes that press; without one it opens the system menu. These panels,
+chat entry and the system menu do not pause simulation or grant immunity. They suppress new
+gameplay requests; committed effects keep their normal behavior. Focus loss and panel entry
+clear held movement/block and cancel an unfinished charge without firing or spending its
+reserved MP. Closing requires fresh gameplay input; it never replays a queued attack.
+
+One E press has one outcome, in this order: close an open shop; otherwise, with no modal
+UI/map, talk to the nearest eligible NPC in configured interaction range; otherwise pick up
+the nearest eligible ground item in configured pickup range; otherwise detach if climbing;
+otherwise request a qualifying climb grab. Break exact distance ties by stable logical ID.
+E in other modal panels has no gameplay effect. This does not merge Talk, Pick Up and Climb,
+change their ranges/eligibility, or automatically activate objects/pets. M toggles only the
+canonical boundary overview; map gating and ongoing movement retain their existing policy.
 
 ## Gamepad
 

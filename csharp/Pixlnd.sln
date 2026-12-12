@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pixlnd.Domain", "Domain\Pixlnd.Domain.csproj", "{27EB4BEB-258E-416A-92C9-8A9774E30EBC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pixlnd.Checks", "Checks\Pixlnd.Checks.csproj", "{583FB0A2-BC4E-498C-B7D6-D2334C4B0944}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pixlnd.GenerationChecks", "GenerationChecks\Pixlnd.GenerationChecks.csproj", "{007D088D-FCCC-4559-9688-52F5CC3871B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pixlnd.Game", "Game\Pixlnd.Game.csproj", "{E27AAAAD-CD3D-4A4C-8561-67F954086F5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27EB4BEB-258E-416A-92C9-8A9774E30EBC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27EB4BEB-258E-416A-92C9-8A9774E30EBC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27EB4BEB-258E-416A-92C9-8A9774E30EBC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27EB4BEB-258E-416A-92C9-8A9774E30EBC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{583FB0A2-BC4E-498C-B7D6-D2334C4B0944}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{583FB0A2-BC4E-498C-B7D6-D2334C4B0944}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{583FB0A2-BC4E-498C-B7D6-D2334C4B0944}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{583FB0A2-BC4E-498C-B7D6-D2334C4B0944}.Release|Any CPU.Build.0 = Release|Any CPU
+		{007D088D-FCCC-4559-9688-52F5CC3871B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{007D088D-FCCC-4559-9688-52F5CC3871B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{007D088D-FCCC-4559-9688-52F5CC3871B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{007D088D-FCCC-4559-9688-52F5CC3871B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E27AAAAD-CD3D-4A4C-8561-67F954086F5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E27AAAAD-CD3D-4A4C-8561-67F954086F5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E27AAAAD-CD3D-4A4C-8561-67F954086F5E}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E27AAAAD-CD3D-4A4C-8561-67F954086F5E}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -35,9 +35,9 @@ remain in the linked gameplay definitions; later owner approvals override stale 
 | <a id="look"></a>`look` | Change view / aim direction | 2-D directional adjustment | [Camera](../instances/ui.json) `camera` and [weapon aiming](3_Classes.md#weapon-type); profile chooses physical representation, not new targeting |
 | <a id="zoom"></a>`zoom` | Adjust gameplay camera distance | Signed distance adjustment | [Camera](../instances/ui.json) `camera`, `generators.json#design.camera`; retained third/first-person transition |
 | <a id="sprint"></a>`sprint` | Sprint | Held | [Movement](3_Classes.md#player-character), not a class-utility alias |
-| <a id="jump"></a>`jump` | Jump from ground | Start, held sustain, release | [Movement](3_Classes.md#player-character); tap/hold height, no new airborne jump |
+| <a id="jump"></a>`jump` | Jump from ground or detach from a climbed face | Start, held sustain, release | [Movement](3_Classes.md#player-character) / [climbing](3_Classes.md#skill-tree-a); tap/hold height, no midair second jump |
 | <a id="swim-ascent"></a>`swim-ascent` | Swim upward | Held; end stops ascent request | [Swimming movement](3_Classes.md#player-character); separate from jump |
-| <a id="climb"></a>`climb` | Grab / climb a surface | Grab request; ongoing direction via `move`; release/detach shape unselected | Existing [climbing](3_Classes.md#skill-tree-a) and [c-climbing](5_Constraints.md#constraint-catalog); no new gate |
+| <a id="climb"></a>`climb` | Grab / climb a surface, or detach when attached | Trigger; ongoing direction via `move`; a second trigger detaches | [Climbing runtime](3_Classes.md#skill-tree-a) and [c-climbing](5_Constraints.md#constraint-catalog); no training/item gate |
 | <a id="pet-call"></a>`pet-call` | Recall active pet | Trigger | [Pet](3_Classes.md#pet); not mounting |
 | <a id="pet-mount"></a>`pet-mount` | Mount eligible pet | Trigger | [Pet](3_Classes.md#pet) / `c-riding`; does not recall or bypass training/Reins |
 | <a id="pet-dismount"></a>`pet-dismount` | Request dismount | Trigger; physical mapping unselected | [Pet](3_Classes.md#pet); automatic dismount causes remain gameplay rules |
@@ -111,8 +111,10 @@ historical command. Unapproved source-only commands/skills gain no hybrid activa
 
 Profiles expose the same distinct meanings without inventing layouts. Gamepad remains unselected.
 Android device policy belongs to [its profile](controller-profiles.md#android-device-scope). Traversal/bench/map UI
-shapes and other profiles' unresolved shared-request arbitration remain bounded above. Wall-flip/detach lifecycle, map travel, sleep-consent UI and source-only class-utility/chord activation have
-no newly selected controls; their existing gameplay rules remain authoritative. No historical
-binding is a fallback for an unspecified present mapping. Pet unsummoning and player item-drop /
+shapes and other profiles' unresolved shared-request arbitration remain bounded above.
+Wall-flip, map travel and source-only class-utility/chord activation have no selected controls.
+Basic climb detach is defined above; sleep-consent uses explicit Accept/Decline/Cancel UI for
+the [inn proposal](3_Classes.md#game-clock). Existing gameplay rules remain authoritative.
+No historical binding is a fallback for an unspecified present mapping. Pet unsummoning and player item-drop /
 trading activation are not selected by the current catalog; old source gestures confer no
 activation permission.

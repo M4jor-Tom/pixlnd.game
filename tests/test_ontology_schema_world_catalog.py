@@ -64,8 +64,10 @@ def verify_field_facets(self, view, owner, field, range_, multiple):
     name = owner + "-" + field
     self.assertIn(name, view.class_slots(owner))
     slot = view.induced_slot(name, owner)
-    expected_range = "string" if (owner, field) == ("terrain-feature", "named") else range_
+    expected_range = "string" if (owner, field) in (("terrain-feature", "named"), ("deposit", "yields")) else range_
     self.assertEqual((slot.alias, slot.domain, slot.range), (field, owner, expected_range))
+    if (owner, field) == ("deposit", "yields"):
+        self.assertEqual({b.range for b in slot.any_of}, {"ingredient", "material"})
     if (owner, field) == ("terrain-feature", "named"):
         authored = load_module(SCHEMA.parent / "world-catalog.yaml")
         self.assertNotIn("range", authored["slots"][name])
@@ -158,9 +160,8 @@ class WorldCatalogTests(unittest.TestCase):
         validate("poi-type", {"id": "example", "static-ids": [1]})
         targets = {row["yields"] for row in catalog("deposits").values()
                    if isinstance(row, dict) and "yields" in row}
-        # Characterize inherited source gap, not a permanent exemption: update when
-        # separately authorized reconciliation supplies the missing ingredient.
-        self.assertEqual(targets - catalog("ingredients").keys(), {"sandstone"})
+        self.assertFalse(targets - (catalog("ingredients").keys() | catalog("materials").keys()))
+        self.assertEqual((targets - catalog("ingredients").keys()) & catalog("materials").keys(), {"sandstone"})
         self.assertEqual(len(targets & catalog("ingredients").keys()), 8)
         validate("deposit", {"id": "sandstone-deposit", "yields": "sandstone"})
 
@@ -168,10 +169,11 @@ class WorldCatalogTests(unittest.TestCase):
         cases = []
         for owner, fields in FIELDS.items():
             for field, range_, multiple in fields:
-                if range_ is not None:
+                if range_ is not None and (owner, field) != ("deposit", "yields"):
                     cases.append((owner, field, "range", "integer" if range_ in ("string", "ingredient") else "string",
                                   {field: sample(range_, multiple)}))
         cases += [
+            ("deposit", "yields", "any_of", [{"range": "integer"}], {"yields": "sandstone"}),
             ("poi-type", "map", "alias", "wrong-map", {"map": "skull"}),
             ("flora", "lands", "multivalued", False, {"lands": ["most"]}),
             ("deposit", "yields", "attachment", None, {"yields": "iron-nugget"}),
@@ -334,14 +336,14 @@ class FullWorldSources(unittest.TestCase):
             (("bush", "unknown"), True)])
         self.assertEqual(catalog("flora")["apple-tree"]["yields"], {"apple": "n"})
 
-    def test_whole_deposits_source_and_missing_sandstone_target(self):
+    def test_whole_deposits_source_ingredient_or_material(self):
         self.assert_source("deposits", {"$schema", "_doc", "entries"}, [
             (("sandstone-deposit", "yields"), []), (("sandstone-deposit", "aid"), "134"),
             (("sandstone-deposit", "yields"), None), (("iron-deposit", "note"), {}),
             (("gold-deposit", "unknown"), 1)])
         view = SchemaView(str(SCHEMA))
-        self.assertEqual(view.induced_slot("yields", "deposit-source-row").range, "ingredient")
-        self.assertEqual(view.get_slot("deposit-yields").range, "ingredient")
+        for slot in (view.induced_slot("yields", "deposit-source-row"), view.get_slot("deposit-yields")):
+            self.assertEqual({branch.range for branch in slot.any_of}, {"ingredient", "material"})
         self.assertEqual(catalog("deposits")["sandstone-deposit"]["yields"], "sandstone")
         self.assertNotIn("sandstone", catalog("ingredients"))
 

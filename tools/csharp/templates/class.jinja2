@@ -1,0 +1,27 @@
+{% include "header.jinja2" %}
+{% if cls.description %}
+{{ cls.description | xml_doc }}
+{% endif %}
+public {% if cls.abstract %}abstract {% endif %}partial class {{ cls.name }}{% if cls.is_a %} : {{ cls.is_a }}{% endif %}
+
+{
+{% for f in cls.fields %}
+{% if not loop.first %}
+
+{% endif %}
+{% if f.source_slot.description %}
+{{ f.source_slot.description | xml_doc("    ") }}
+{% endif %}
+    [global::System.Text.Json.Serialization.JsonPropertyName({{ f.annotations[0] | cs_string }})]
+{% if f.source_slot.required %}
+    public required {{ f.range }} {{ f.name }} { get; set; }
+{% else %}
+    [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public global::Pixlnd.Domain.Optional<{{ f.range }}?> {{ f.name }} { get; set; }
+{% endif %}
+{% endfor %}
+{% if gen.extra_slots(cls.source_class.name) %}
+    [global::System.Text.Json.Serialization.JsonIgnore]
+    public global::System.Collections.Generic.Dictionary<string, {{ gen.extra_slots_type(cls.source_class.name) }}> AdditionalProperties { get; set; } = new();
+{% endif %}
+}

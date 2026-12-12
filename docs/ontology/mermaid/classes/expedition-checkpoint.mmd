@@ -1,0 +1,29 @@
+ classDiagram
+    class `Expedition-checkpoint`
+    click `Expedition-checkpoint` href "../Expedition-checkpoint"
+      `Expedition-checkpoint` : checkpoint_id
+      `Expedition-checkpoint` : exploration
+        `Expedition-checkpoint` --> "1..*" `Zone-coordinate` : exploration
+        click `Zone-coordinate` href "../Zone-coordinate"
+      `Expedition-checkpoint` : improvements
+        `Expedition-checkpoint` --> "1..*" `Expedition-world-improvement` : improvements
+        click `Expedition-world-improvement` href "../Expedition-world-improvement"
+      `Expedition-checkpoint` : permanent_sources
+        `Expedition-checkpoint` --> "1..*" `Expedition-permanent-source` : permanent_sources
+        click `Expedition-permanent-source` href "../Expedition-permanent-source"
+      `Expedition-checkpoint` : personal_worlds
+        `Expedition-checkpoint` --> "1..*" `Expedition-personal-world` : personal_worlds
+        click `Expedition-personal-world` href "../Expedition-personal-world"
+      `Expedition-checkpoint` : realms
+        `Expedition-checkpoint` --> "1..*" `Expedition-realm` : realms
+        click `Expedition-realm` href "../Expedition-realm"
+      `Expedition-checkpoint` : residents
+        `Expedition-checkpoint` --> "1..*" `Portable-character-save` : residents
+        click `Portable-character-save` href "../Portable-character-save"
+      `Expedition-checkpoint` : travel_points
+        `Expedition-checkpoint` --> "1..*" `Expedition-travel-point` : travel_points
+        click `Expedition-travel-point` href "../Expedition-travel-point"
+      `Expedition-checkpoint` : version
+      `Expedition-checkpoint` : world
+        `Expedition-checkpoint` --> "1" `World-state` : world
+        click `World-state` href "../World-state"

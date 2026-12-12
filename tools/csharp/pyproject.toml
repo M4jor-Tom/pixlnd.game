@@ -1,0 +1,12 @@
+[project]
+name = "pixlnd-csharp-tools"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["linkml-csharp==0.1.0", "linkml==1.12.1", "linkml-runtime==1.12.1"]
+
+[tool.uv.sources]
+linkml-csharp = { path = "vendor/linkml-csharp-aea76c1.tar.gz" }
+
+[tool.uv.extra-build-dependencies]
+antlr4-python3-runtime = ["setuptools"]
+cfgraph = ["setuptools"]

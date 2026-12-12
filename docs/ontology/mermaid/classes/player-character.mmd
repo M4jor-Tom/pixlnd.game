@@ -79,8 +79,8 @@
       `Player-character` : player_character_banked_skill_points
       `Player-character` : player_character_coins
       `Player-character` : player_character_gender
-        `Player-character` --> "1" `Gender` : player_character_gender
-        click `Gender` href "../Gender"
+        `Player-character` --> "1" gender : player_character_gender
+        click gender href "../gender"
       `Player-character` : player_character_inventory
         `Player-character` --> "1" `Inventory` : player_character_inventory
         click `Inventory` href "../Inventory"

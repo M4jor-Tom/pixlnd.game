@@ -8,6 +8,7 @@ records qualified source data.
 - [2. Competency Questions](2_Competency_Questions.md)
 - [3. Classes](3_Classes.md)
 - [Initial hybrid encounter contracts](encounter-contracts.md)
+- [Cooperative expedition play profile](expedition.md)
 - [Controls — canonical player intentions](controls.md)
 - [Controller profiles — bindings and device policy](controller-profiles.md)
 - [4. Relations](4_Relations.md)

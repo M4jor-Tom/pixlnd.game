@@ -17,6 +17,8 @@ imports:
 - entities
 - relation-types
 - associations
+- save-expedition
+- session-expedition
 - save-character
 - save-combat
 - save-content

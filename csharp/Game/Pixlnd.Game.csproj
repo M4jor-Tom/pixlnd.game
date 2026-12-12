@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <RootNamespace>Pixlnd.Game</RootNamespace>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RuntimeFrameworkVersion>8.0.33</RuntimeFrameworkVersion>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Domain/Pixlnd.Domain.csproj" />
+    <Content Include="../../ontology/instances/*.json" Link="Data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,109 @@
+name: Candidate desktop artifacts
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        target: [linux-x64, win-x64]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b
+      - name: Start bounded service manager
+        run: |
+          sudo systemctl start "user@$(id -u).service"
+          echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
+          echo "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus" >> "$GITHUB_ENV"
+      - name: Verify pinned public .NET templates in local cache
+        run: nix develop --no-update-lock-file -c python3 scripts/prepare_csharp_export.py
+      - name: Export candidate (2 GiB, zero swap, 240 seconds)
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          mkdir -p build/csharp/ci-receipts
+          nix develop --no-update-lock-file -c bash -c '
+            set -o pipefail
+            systemd-run --user --wait --pipe --unit=pixlnd-desktop-export \
+              --working-directory="$PWD" --setenv=PATH="$PATH" \
+              --setenv=NUGET_PACKAGES="$PWD/tools/csharp/.nuget/packages" \
+              -p MemoryMax=2G -p MemorySwapMax=0 -p TasksMax=128 \
+              -p RuntimeMaxSec=240 -p TimeoutStopSec=5 -p KillMode=control-group \
+              env -u LD_LIBRARY_PATH timeout -k 5 225 bash scripts/export_csharp.sh \
+              --target '"$TARGET"' --output build/csharp/'"$TARGET"' \
+              2>&1 | tee build/csharp/ci-receipts/export.log
+          '
+      - name: Independently extract and verify complete archive
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          python3 tests/csharp/check_desktop_archive.py --target "$TARGET" \
+            --archive "build/csharp/pixlnd-$TARGET.zip" --output build/csharp/extracted
+      - name: Native Linux piped authority boot from extraction
+        if: matrix.target == 'linux-x64'
+        run: |
+          nix develop --no-update-lock-file -c bash -c '
+            set -o pipefail
+            systemd-run --user --wait --pipe --unit=pixlnd-desktop-native \
+              --working-directory="$PWD" --setenv=PATH="$PATH" \
+              -p MemoryMax=2G -p MemorySwapMax=0 -p TasksMax=128 \
+              -p RuntimeMaxSec=180 -p TimeoutStopSec=5 -p KillMode=control-group \
+              env -u LD_LIBRARY_PATH -u DOTNET_ROOT timeout -k 5 170 python3 \
+              tests/csharp/check_packaged_server.py \
+              --executable build/csharp/extracted/pixlnd-linux-x64/pixlnd \
+              --output build/csharp/ci-receipts/native-server \
+              2>&1 | tee build/csharp/ci-receipts/native.log
+          '
+      - name: Retain per-OS candidates and actual diagnostics, never publish a release
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: candidate-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            build/csharp/*.zip
+            build/csharp/*.zip.sha256
+            build/csharp/ci-receipts
+          if-no-files-found: warn
+  windows-native:
+    needs: package
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: candidate-win-x64-${{ github.sha }}
+          path: build/csharp
+      - name: Native Windows extraction and live piped authority check
+        shell: pwsh
+        run: |
+          python tests/csharp/check_desktop_archive.py --target win-x64 --archive build/csharp/pixlnd-win-x64.zip --output build/csharp/extracted
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Remove-Item Env:DOTNET_ROOT -ErrorAction SilentlyContinue
+          python tests/csharp/check_packaged_server.py --executable build/csharp/extracted/pixlnd-win-x64/pixlnd.exe --output build/csharp/windows-native
+          exit $LASTEXITCODE
+      - name: Native Windows viewport and cold Solo regression (not a clean no-SDK-machine claim)
+        shell: pwsh
+        run: |
+          python tests/csharp/run_interactive.py --executable build/csharp/extracted/pixlnd-win-x64/pixlnd.exe --output build/csharp/windows-ui --solo
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tests/csharp/run_interactive.py --executable build/csharp/extracted/pixlnd-win-x64/pixlnd.exe --output build/csharp/windows-ui --solo --resume
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: windows-native-receipts-${{ github.sha }}
+          path: |
+            build/csharp/windows-native
+            build/csharp/windows-ui
+          if-no-files-found: warn

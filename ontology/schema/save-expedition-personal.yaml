@@ -1,0 +1,58 @@
+id: https://w3id.org/pixlnd/save-expedition-personal
+name: pixlnd-save-expedition-personal
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+- save-character
+- world
+- associations-character-claims
+classes:
+  expedition-personal-world:
+    class_uri: pixlnd:expedition-personal-world
+    description: One resident hero personal record in this saved world; location reuses the existing wire.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      character: {"alias": "character", "slot_uri": "pixlnd:expedition-personal-world/character", "description": "character of expedition-personal-world.", "range": "string", "required": true}
+      world: {"alias": "world", "slot_uri": "pixlnd:expedition-personal-world/world", "description": "world of expedition-personal-world.", "range": "string", "required": true}
+      location: {"alias": "location", "slot_uri": "pixlnd:expedition-personal-world/location", "description": "location of expedition-personal-world.", "range": "character-world-position", "required": true, "inlined": true}
+      discovered-lands: {"alias": "discovered-lands", "slot_uri": "pixlnd:expedition-personal-world/discovered-lands", "description": "discovered-lands of expedition-personal-world.", "range": "string", "required": true, "multivalued": true, "list_elements_unique": true}
+      discovered-portals: {"alias": "discovered-portals", "slot_uri": "pixlnd:expedition-personal-world/discovered-portals", "description": "discovered-portals of expedition-personal-world.", "range": "string", "required": true, "multivalued": true, "list_elements_unique": true}
+      discovered-shrines: {"alias": "discovered-shrines", "slot_uri": "pixlnd:expedition-personal-world/discovered-shrines", "description": "discovered-shrines of expedition-personal-world.", "range": "string", "required": true, "multivalued": true, "list_elements_unique": true}
+      discovered-flight-points: {"alias": "discovered-flight-points", "slot_uri": "pixlnd:expedition-personal-world/discovered-flight-points", "description": "discovered-flight-points of expedition-personal-world.", "range": "string", "required": true, "multivalued": true, "list_elements_unique": true}
+      lore: {"alias": "lore", "slot_uri": "pixlnd:expedition-personal-world/lore", "description": "lore of expedition-personal-world.", "range": "expedition-lore", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+      claims: {"alias": "claims", "slot_uri": "pixlnd:expedition-personal-world/claims", "description": "claims of expedition-personal-world.", "range": "personal-permanent-source-claim", "required": true, "multivalued": true, "inlined": true, "inlined_as_list": true}
+  expedition-lore:
+    class_uri: pixlnd:expedition-lore
+    description: Personal realm-scoped lore progress in this saved world.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      realm: {"alias": "realm", "slot_uri": "pixlnd:expedition-lore/realm", "description": "realm of expedition-lore.", "range": "string", "required": true}
+      progress: {"alias": "progress", "slot_uri": "pixlnd:expedition-lore/progress", "description": "progress of expedition-lore.", "range": "double", "required": true, "minimum_value": 0, "maximum_value": 100}
+  expedition-permanent-source:
+    class_uri: pixlnd:expedition-permanent-source
+    description: World-local source identity for personal artifact or one-time book claim integrity.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      key: {"alias": "key", "slot_uri": "pixlnd:expedition-permanent-source/key", "description": "key of expedition-permanent-source.", "range": "string", "required": true, "pattern": "^.+$"}
+      kind: {"alias": "kind", "slot_uri": "pixlnd:expedition-permanent-source/kind", "description": "kind of expedition-permanent-source.", "range": "PersonalPermanentSourceKind", "required": true}
+      land: {"alias": "land", "slot_uri": "pixlnd:expedition-permanent-source/land", "description": "land of expedition-permanent-source.", "range": "string", "required": true}
+      reward: {"alias": "reward", "slot_uri": "pixlnd:expedition-permanent-source/reward", "description": "reward of expedition-permanent-source.", "range": "string", "required": true, "pattern": "^.+$"}
+  expedition-world-improvement:
+    class_uri: pixlnd:expedition-world-improvement
+    description: Shared resolved objective independent of the completing hero and retained under its existing reset rule.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      source: {"alias": "source", "slot_uri": "pixlnd:expedition-world-improvement/source", "description": "source of expedition-world-improvement.", "range": "string", "required": true, "pattern": "^.+$"}
+      kind: {"alias": "kind", "slot_uri": "pixlnd:expedition-world-improvement/kind", "description": "kind of expedition-world-improvement.", "range": "ExpeditionImprovementKind", "required": true}
+enums:
+  ExpeditionImprovementKind:
+    enum_uri: pixlnd:ExpeditionImprovementKind
+    description: Restart ExpeditionImprovementKind wire alternatives.
+    permissible_values:
+      supplier_rescue: {}
+      removed_barrier: {}
+      resolved_curse: {}

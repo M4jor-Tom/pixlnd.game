@@ -1,0 +1,47 @@
+id: https://w3id.org/pixlnd/design-expedition
+name: pixlnd-design-expedition
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports:
+- linkml:types
+classes:
+  generator-design-climb:
+    class_uri: pixlnd:generator-design-climb
+    description: Selected basic climbing parameters; blocks and running simulation seconds.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      speed: {"alias": "speed", "slot_uri": "pixlnd:generator-design-climb/speed", "description": "speed of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0, "none_of": [{"equals_number": 0}]}
+      reach: {"alias": "reach", "slot_uri": "pixlnd:generator-design-climb/reach", "description": "reach of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0}
+      max-normal-y: {"alias": "max-normal-y", "slot_uri": "pixlnd:generator-design-climb/max-normal-y", "description": "max-normal-y of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0, "maximum_value": 1}
+      stamina-per-s: {"alias": "stamina-per-s", "slot_uri": "pixlnd:generator-design-climb/stamina-per-s", "description": "stamina-per-s of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0}
+      drain-per-point: {"alias": "drain-per-point", "slot_uri": "pixlnd:generator-design-climb/drain-per-point", "description": "drain-per-point of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0}
+      spikes-mult: {"alias": "spikes-mult", "slot_uri": "pixlnd:generator-design-climb/spikes-mult", "description": "spikes-mult of generator-design-climb.", "range": "double", "required": true, "minimum_value": 0, "maximum_value": 1}
+  generator-design-inn-sleep:
+    class_uri: pixlnd:generator-design-inn-sleep
+    description: Separate unanimous sleep service; commit rechecks hours and initiator funds; no timeout acceptance.
+    see_also: [../domain/3_Classes.md#save-data, ../domain/expedition.md]
+    attributes:
+      fee: {"alias": "fee", "slot_uri": "pixlnd:generator-design-inn-sleep/fee", "description": "fee of generator-design-inn-sleep.", "range": "integer", "required": true, "minimum_value": 0}
+      hours: {"alias": "hours", "slot_uri": "pixlnd:generator-design-inn-sleep/hours", "description": "hours of generator-design-inn-sleep.", "range": "integer", "required": true, "multivalued": true, "minimum_cardinality": 2, "maximum_cardinality": 2, "minimum_value": 0, "maximum_value": 23}
+      target-hour: {"alias": "target-hour", "slot_uri": "pixlnd:generator-design-inn-sleep/target-hour", "description": "target-hour of generator-design-inn-sleep.", "range": "integer", "required": true, "minimum_value": 0, "maximum_value": 23}
+      consent: {"alias": "consent", "slot_uri": "pixlnd:generator-design-inn-sleep/consent", "description": "consent of generator-design-inn-sleep.", "range": "string", "required": true, "equals_string": "explicit-unanimous"}
+      membership-change: {"alias": "membership-change", "slot_uri": "pixlnd:generator-design-inn-sleep/membership-change", "description": "membership-change of generator-design-inn-sleep.", "range": "string", "required": true, "equals_string": "cancel"}
+      commit-recheck: {"alias": "commit-recheck", "slot_uri": "pixlnd:generator-design-inn-sleep/commit-recheck", "description": "commit-recheck of generator-design-inn-sleep.", "range": "string", "required": true, "multivalued": true, "equals_string_in": ["hours", "funds"], "minimum_cardinality": 2, "maximum_cardinality": 2, "list_elements_unique": true}
+  generator-design-consumables:
+    class_uri: pixlnd:generator-design-consumables
+    description: Restart healing-consumable channel tuning, not recovered historical timings.
+    see_also: [../domain/expedition.md#restart-runtime-selections]
+    attributes:
+      potion-channel-s: {alias: potion-channel-s, slot_uri: 'pixlnd:generator-design-consumables/potion-channel-s', range: double, required: true, minimum_value: 0, none_of: [{equals_number: 0}], description: Moving potion channel duration in running simulation seconds.}
+      food-channel-s: {alias: food-channel-s, slot_uri: 'pixlnd:generator-design-consumables/food-channel-s', range: double, required: true, minimum_value: 0, none_of: [{equals_number: 0}], description: Immobile food channel duration in running simulation seconds.}
+slots:
+  generator-design-field-consumables:
+    slot_uri: pixlnd:generator-design/consumables
+    alias: consumables
+    domain: generator-design
+    range: generator-design-consumables
+    required: true
+    description: Restart healing-consumable channel timing.

@@ -1,0 +1,8 @@
+ classDiagram
+    class `Deposit-harvest`
+    click `Deposit-harvest` href "../Deposit-harvest"
+      `Deposit-harvest` : deposit
+        `Deposit-harvest` --> "1" `Deposit` : deposit
+        click `Deposit` href "../Deposit"
+      `Deposit-harvest` : quantity
+      `Deposit-harvest` : resource

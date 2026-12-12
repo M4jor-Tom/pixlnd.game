@@ -24,7 +24,7 @@ class LogicalWorldTests(unittest.TestCase):
                    '../schema/world-catalog.yaml#deposit-yields']
         description = ('Deposit-scoped logical ingredient yield interval, not an emitted quantity or distribution. '
                        'The inherited ingredient reference and required minimum/maximum describe the fixed 1–3 interval. '
-                       'Raw deposit catalog yields remain ingredient strings; reference existence and midnight renewal remain separate.')
+                       'Raw deposit catalog yields are ingredient or material strings; this ingredient-only interval is a qualified subcase; reference existence and midnight renewal remain separate.')
         cls = raw['classes'][owner]
         self.assertEqual(cls, {'class_uri': 'pixlnd:' + owner, 'description': description,
                               'see_also': anchors, 'is_a': 'ingredient-yield',
@@ -91,10 +91,11 @@ class LogicalWorldTests(unittest.TestCase):
         for field, number in (('minimum', 1), ('maximum', 3)):
             self.assertEqual((props[field]['type'], props[field]['const'], props[field]['minimum']), ('integer', number, 0))
         view = SchemaView(str(SCHEMA))
-        self.assertEqual(view.get_slot('deposit-yields').range, 'ingredient')
+        self.assertEqual({b.range for b in view.get_slot('deposit-yields').any_of}, {'ingredient', 'material'})
         targets = {row['yields'] for row in catalog('deposits').values()
                    if isinstance(row, dict) and 'yields' in row}
-        self.assertEqual(targets - catalog('ingredients').keys(), {'sandstone'})
+        self.assertFalse(targets - (catalog('ingredients').keys() | catalog('materials').keys()))
+        self.assertEqual((targets - catalog('ingredients').keys()) & catalog('materials').keys(), {'sandstone'})
         self.assertEqual(len(targets & catalog('ingredients').keys()), 8)
         self.assertEqual(catalog('deposits')['sandstone-deposit']['yields'], 'sandstone')
         # Nominal ingredient references, not FK existence or raw quantity payloads.

@@ -1,0 +1,33 @@
+id: https://w3id.org/pixlnd/save-expedition-geography
+name: pixlnd-save-expedition-geography
+prefixes:
+  pixlnd: https://w3id.org/pixlnd/
+  linkml: https://w3id.org/linkml/
+default_prefix: pixlnd
+default_range: string
+imports: [linkml:types]
+classes:
+  expedition-realm:
+    class_uri: pixlnd:expedition-realm
+    description: World-local realm identity; membership is not a new generation or lore award rule.
+    see_also: [../domain/3_Classes.md#realm, ../domain/3_Classes.md#save-data]
+    attributes:
+      id: {alias: id, slot_uri: 'pixlnd:expedition-realm/id', range: string, required: true, description: Realm identity.}
+      lands: {alias: lands, slot_uri: 'pixlnd:expedition-realm/lands', range: string, required: true, multivalued: true, minimum_cardinality: 1, list_elements_unique: true, description: Member saved land identities.}
+  expedition-travel-point:
+    class_uri: pixlnd:expedition-travel-point
+    description: Defined world-local travel destination; presence never grants a personal unlock.
+    see_also: [../domain/3_Classes.md#player-character, ../domain/3_Classes.md#save-data]
+    attributes:
+      id: {alias: id, slot_uri: 'pixlnd:expedition-travel-point/id', range: string, required: true, description: Travel destination identity.}
+      land: {alias: land, slot_uri: 'pixlnd:expedition-travel-point/land', range: string, required: true, description: Owning saved land.}
+      kind: {alias: kind, slot_uri: 'pixlnd:expedition-travel-point/kind', range: ExpeditionTravelKind, required: true, description: Destination category.}
+      position: {alias: position, slot_uri: 'pixlnd:expedition-travel-point/position', range: double, required: true, multivalued: true, minimum_cardinality: 3, maximum_cardinality: 3, description: Logical world position in blocks.}
+enums:
+  ExpeditionTravelKind:
+    enum_uri: pixlnd:ExpeditionTravelKind
+    description: Personal travel unlock target categories.
+    permissible_values:
+      portal: {}
+      shrine: {}
+      flight_point: {}

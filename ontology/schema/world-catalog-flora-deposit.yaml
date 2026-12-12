@@ -33,6 +33,14 @@ classes:
     - deposit-aid
     - deposit-yields
     - deposit-lands
+  deposit-harvest:
+    class_uri: pixlnd:deposit-harvest
+    description: One deposit harvest outcome; ingredient or material identity and canonical 1–3 quantity.
+    see_also: [../domain/3_Classes.md#deposit]
+    attributes:
+      deposit: {alias: deposit, slot_uri: 'pixlnd:deposit-harvest/deposit', range: deposit, required: true, description: Harvested deposit definition.}
+      resource: {alias: resource, slot_uri: 'pixlnd:deposit-harvest/resource', any_of: [{range: ingredient}, {range: material}], required: true, description: Existing ingredient or material yield.}
+      quantity: {alias: quantity, slot_uri: 'pixlnd:deposit-harvest/quantity', range: integer, minimum_value: 1, maximum_value: 3, required: true, description: Yield count.}
 slots:
   flora-name:
     description: "Flora name; interpreted under its linked source definition and context."
@@ -90,13 +98,13 @@ slots:
     slot_uri: pixlnd:deposit/yields
     alias: yields
     domain: deposit
-    range: ingredient
+    any_of: [{range: ingredient}, {range: material}]
     required: false
     see_also:
     - ../domain/3_Classes.md#deposit
     - ../domain/4_Relations.md
     - ../instances/deposits.json
-    description: Ingredient ID only; count-range payload and target existence require separate validation.
+    description: Ingredient or material ID; canonical harvest quantity is 1–3. Target existence requires catalog admission.
   deposit-lands:
     slot_uri: pixlnd:deposit/lands
     alias: lands

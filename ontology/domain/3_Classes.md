@@ -39,6 +39,13 @@ Terrain streaming unit (alpha "chunk"). `A S`
 Structural definition: [`zone`](../schema/world.yaml) (class; `zone-size-blocks`, `zone-static-entities`, `columns`, `spawns`, `chunk-items`); [`field`](../schema/world.yaml) (`base-z`, `blocks`); [`creature-spawn`](../schema/world.yaml) (entity facets); and [`dropped-item`](../schema/world.yaml) (qualified component facets). A zone has one field per (x,y); size remains A 256×256, S 64×64, hybrid 64 (D12, `generators.json#design.terrain`). Static entities are doors, chests, furniture and stations. Zones unload when unvisited; dropped items disappear after ~1 game week. These remain behavioral rules, not fields of those declarations.
 
 ### block
+
+Restart heightfield surface sampling uses half-open unit columns `[i,i+1) × [j,j+1)`.
+Evaluate the existing natural height and village/site plateau/apron blend at
+`(floor(x), floor(z))`, then floor the final top height. Movement, visible mesh tops
+and native collision share this single authoritative query; actor positions remain
+continuous. Blend inputs and finite-world bounds are unchanged.
+
 One voxel. `A S`
 Structural definition: [`block`](../schema/world.yaml) (`block-type`, `block-rgb`, `block-breakable`); the block-type catalog is [`block-type`](../schema/world-catalog.yaml) and its configured scale/format is [`block-type-catalog`](../schema/structured-world.yaml). Source block-type IDs are 5-bit; RGB remains per-voxel, without a palette. Block scale: 1 block = 65536 native units (16.16 fixed); hybrid: 1 block = 1 m (`generators.json#design.terrain.block-m`). Character ≈ 2 m. Breakability by bombs/boss terrain damage and regeneration after ~3 game days remain behavior.
 Initial hybrid arenas use the scoped [breakable rubble and restoration rules](encounter-contracts.md#boss-specials-and-breakable-rubble).
@@ -128,7 +135,14 @@ Structural yield definition: [`ingredient-yield`](../schema/associations.yaml) a
 
 ### deposit
 Mineral node in caves / underwater caves. `A S` → `instances/deposits.json` (iron, silver, gold,
-sandstone, emerald, sapphire, ruby, diamond, ice-crystal). Structural catalog range is [`deposit-yields`](../schema/world-catalog.yaml); the fixed logical 1–3 interval is [`deposit-ingredient-yield`](../schema/world.yaml). Yields remain ingredient-typed; sandstone's unresolved target is not repaired. Respawn at 0:00 and rare boulder placement requiring a bomb remain behavior.
+sandstone, emerald, sapphire, ruby, diamond, ice-crystal). The fixed logical yield interval
+is 1–3. A deposit yield references an **ingredient or material**, so the sandstone node
+lawfully yields the existing `sandstone` material; it does not require an invented ingredient
+or a renamed resource. The structural catalog owner is [`deposit-yields`](../schema/world-catalog.yaml),
+with the logical quantity association [`deposit-ingredient-yield`](../schema/world.yaml).
+Schema/source reference enforcement must admit those two resource kinds and reject unresolved
+references; the existing identifiers and quantities remain unchanged. Respawn at 0:00 and rare
+boulder placement requiring a bomb remain behavior.
 
 ### settlement
 <a id="settlement-style"></a>
@@ -239,8 +253,14 @@ items 3–4 above.
 **Hybrid settlements/inn item 4 (owner approved, 2026-09-27; depends on item 2):** **all
 connected players must explicitly agree** before the shared clock skips. The initiating player
 pays the **single 10-copper fee only when the skip succeeds**. A refusal blocks the skip and
-nobody loses money. Free recovery needs no agreement. This specifies no voting timeout or
-disconnect protocol.
+nobody loses money. Free recovery needs no agreement.
+
+**Cooperative expedition consent lifecycle:** a sleep proposal names the currently
+connected party. Each member must explicitly accept that proposal; silence is not consent.
+A refusal, cancellation, or any connection/disconnection cancels the pending proposal without
+charging anyone. Recheck service hours and the initiator's funds when committing the skip;
+if either no longer permits sleep, reject it without charge. The initiator may propose again
+for the new party. No automatic-accept timeout is introduced.
 
 The hybrid `inn-cost: 10` flag does not distinguish the two services;
 `generators.json#time` and A/S inn records are not a complete hybrid service contract.
@@ -987,7 +1007,9 @@ not a verified binary ABI. Modifier seeds drive stat roll
 Generated rarity is 0..4 (5+ is the mythical bug), not removal of reference rarities.
 A power applies to consumables/formulas too; S hides power and binds origin region.
 S `land` and the adjacent-land `+` suffix are inert historical metadata in hybrid.
-Display name is derived by `item-name`, not a mandatory stored input.
+Display name is derived by `item-name`, not a mandatory stored input. The
+[restart seed/rolled-stat mapping](expedition.md#restart-runtime-selections) explicitly
+selects restart saved-field meanings without claiming the historical ABI.
 
 Weapon items have one logical weapon-type link; nonweapon items have no applicable
 weapon-family link. This relation does not replace or narrow the existing type/sub-type
@@ -1105,6 +1127,10 @@ mushroom spit) or `× 100` (pineapple slice, pumpkin muffin).
 missing HP. This is a hybrid balance selection, not a historical formula claim. Other consumables do not
 acquire a required healing coefficient or a general zero-heal use rejection rule.
 
+Restart healing channel timing/cancellation follows the explicit
+[restart runtime selections](expedition.md#restart-runtime-selections), not an inferred
+historical potion duration.
+
 ### ingredient
 Gatherable, drop or refined crafting material. → `instances/ingredients.json`.
 
@@ -1211,8 +1237,8 @@ Climbing skill reduction**: `climbing cost with Spikes = skill-adjusted climbing
 Do not add 75 percentage points to the skill reduction. Illustrative only, not balance defaults:
 if skill reduces a climb's cost from 10 stamina to 8, Spikes reduce 8 to **2**, not 0.5.
 Climbing points retain their drain-reduction benefit alongside Spikes; Spikes alone do not turn
-a positive skill-adjusted cost into zero. This defines neither the skill reduction curve/floor
-nor artifact-combination semantics.
+a positive skill-adjusted cost into zero. The [basic climbing runtime](#skill-tree-a) defines the skill reduction curve;
+artifacts affect climb speed rather than removing this remaining stamina cost.
 
 ### artifact
 Relic collectible from `S`; permanent and works everywhere; hybrid count is 1–3 per land (D11).
@@ -1397,9 +1423,25 @@ instead of the glider in the existing single `special` slot, never both.
 **Hybrid traversal item 4 (owner corrected, 2026-09-28):** basic climbing requires **neither
 skill points nor Spikes**. Climbing points reduce stamina drain; global Spikes reduce climbing
 stamina consumption by **75%**, not an exemption from stamina costs (`key-item`). Five Climbing
-points remain the Hang Gliding prerequisite under item 2. This principle does not define the
-skill reduction curve/floor. Item 5 separately applies Spikes to the remaining skill-adjusted
+points remain the Hang Gliding prerequisite under item 2. The climbing runtime rule below defines the
+skill reduction curve. Item 5 applies Spikes to the remaining skill-adjusted
 cost (×0.25), not additive percentage points (`key-item`).
+
+**Hybrid basic climbing runtime:** while attached to a solid near-vertical face,
+move vertically or laterally along that face at **3 blocks/s**, with normalized diagonal
+input. A face qualifies when `abs(normal.y) ≤ 0.3` and its distance beyond the character's
+capsule surface is at most **0.75 blocks**. Grab requires positive stamina, a living unstunned
+character and a qualifying face; there is no skill/Spikes requirement. Attachment suspends
+gravity, not vulnerability. Drain stamina continuously while attached, including while still,
+at `20 / (1 + 0.05 × Climbing points)` per second, then multiply by **0.25** if Spikes are
+acquired. There is no positive hard floor; any finite point count retains a positive cost.
+Artifacts modify climb speed through their existing current-stat rule, not this drain.
+Stamina does not regenerate while attached. Losing the face, exhausting stamina, stun or death
+ends attachment synchronously; normal airborne/fall rules then apply. Jump detaches and uses
+the ordinary jump impulse/hold behavior, with no second jump or outward wall-flip impulse.
+A new grab after exhaustion still requires positive stamina. Tuning belongs at
+`generators.json#design.movement.climb`: `speed: 3`, `reach: 0.75`, `max-normal-y: 0.3`,
+`stamina-per-s: 20`, `drain-reduction-per-point: 0.05`; missing fields are errors, not defaults.
 
 ### power-gate `A`
 Alpha reference: item `+N` usable at full strength only if player power ≥ N; formulas learnable likewise.
@@ -1456,6 +1498,13 @@ existing benefit exactly once, without duplicate dialogue or rewards.
 Before completion, defeated designated rescue enemies remain daily-refresh eligible under
 occupied-site protection. Completed guards/bosses stay cleared. On last-player exit, complete
 an eligible rescue **before any pending daily refresh**, so refresh cannot undo permanent completion.
+
+**C# expedition restart:** completion instead requires explicitly freeing the captive after
+all designated enemies are defeated. Leaving a cleared site, disconnecting or reloading
+never substitutes for that interaction and grants neither mission package nor supplier
+ceiling. Until freed, the site remains daily-refresh eligible; after freeing, its once-only
+world-shared completion and rewards persist and its guards never renew. The legacy runtime's
+automatic-exit fallback is not the restart rule.
 
 ### circle-of-power `S`
 Kill restless warrior (5★) → eternal ember → light brazier → land-wide power buff (+10 % attack, +10 % max HP, D6);
@@ -1661,6 +1710,22 @@ validation checks current rules, not whether progression was earned. Restoring t
 HP; transient player HP, statuses and cooldowns are not captured. Lifecycle saves cover meaningful
 state transitions, unload and graceful shutdown, not a guaranteed crash-checkpoint cadence.
 There is no legacy migration or offline time advancement.
+
+The restart-only [`expedition-checkpoint`](../schema/save-expedition.yaml) composes the
+unchanged `world-state` and resident [`portable-character-save`](../schema/save-expedition-portable.yaml)
+records. Portable records compose `character-state` with creation identity/appearance,
+recipe knowledge, acquired keys, artifacts and pet/cage progression. Immutable artifact
+origin realm/world records travel with the hero: an artifact earned elsewhere does not
+require its former realm to exist in the currently joined world. No former world's mutable
+state or lore unlock travels with that provenance.
+Shared exploration uses `zone-coordinate`; separate [personal records](../schema/save-expedition-personal.yaml)
+retain each resident's world-specific location, travel knowledge, lore and claims against
+[defined world-local sources and destinations](../schema/save-expedition-geography.yaml).
+Resident IDs are unique and the resident, location and personal-record sets must agree;
+world/hero/source references cannot be partial or mismatched. The legacy `save-data` envelope
+is preserved, not reinterpreted or migrated. [Session declarations](../schema/session-expedition.yaml)
+separate runtime actor snapshots and inn proposals from portable saves. These wire declarations
+do not establish working persistence, consent transactions or network authority.
 
 ### slash-command
 Structural definition: [`slash-commands-source`](../schema/catalog-meta-audio-commands.yaml).
